@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -13,15 +14,17 @@ import { TempoIcon } from "@/components/ui/motifs";
 export function Logo({ light = true }: { light?: boolean }) {
   return (
     <Link href="/" className="group flex items-center gap-3" aria-label={`${site.name} — home`}>
-      <span
+      <Image
+        src="/images/logo.png"
+        alt=""
+        width={128}
+        height={128}
+        priority
         className={cn(
-          "arch flex h-12 w-10 items-end justify-center pb-1 font-sans text-[26px] leading-none font-bold transition group-hover:-translate-y-0.5",
-          light ? "bg-haldi text-kumkum-dark" : "bg-kumkum text-haldi",
+          "shrink-0 drop-shadow-[0_3px_6px_rgba(79,20,20,0.35)] transition duration-300 group-hover:rotate-[-6deg] group-hover:scale-105",
+          light ? "h-20 w-20" : "h-14 w-14 md:h-16 md:w-16",
         )}
-        lang="gu"
-      >
-        જ
-      </span>
+      />
       <span className="leading-none">
         <span className={cn("block font-display text-[22px] md:text-2xl", light ? "text-white" : "text-kumkum")}>Jagannath</span>
         <span className={cn("mt-1 block font-hand text-sm", light ? "text-haldi" : "text-haldi-text")}>Tours &amp; Travels<span className="hidden sm:inline"> · Dwarka</span></span>

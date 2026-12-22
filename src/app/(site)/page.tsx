@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin, Quote, Star } from "lucide-react";
 import { services } from "@/data/services";
@@ -46,7 +47,21 @@ export default async function HomePage() {
       {/* ---------------- Hero + Yatra slip ---------------- */}
       <section className="relative overflow-hidden bg-chandan">
         <div className="mandala pointer-events-none absolute -left-40 -top-24 h-[520px] w-[520px] rounded-full opacity-[2.5]" aria-hidden="true" />
-        <div className="container-page relative grid grid-cols-1 items-center gap-12 pt-16 pb-20 md:pt-20 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:pb-28">
+        {/* welcome banner */}
+        <div className="container-page relative z-10 pt-10 md:pt-12">
+          <div className="rise overflow-hidden rounded-[14px] border-4 border-haldi bg-kumkum shadow-[6px_6px_0_var(--color-kumkum)] md:rounded-[20px]">
+            <Image
+              src="/images/banner.jpg"
+              alt={`Welcome to ${site.name} — Dwarka temple tours and Tempo Traveller hire`}
+              width={1600}
+              height={582}
+              priority
+              sizes="(min-width: 1200px) 1136px, 100vw"
+              className="h-auto w-full"
+            />
+          </div>
+        </div>
+        <div className="container-page relative grid grid-cols-1 items-center gap-12 pt-12 pb-20 md:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:pb-28">
           <div className="relative z-10 min-w-0">
             <p className="rise flex flex-wrap items-center gap-x-3 gap-y-1">
               <span lang="gu" className="text-lg font-semibold text-kumkum">
