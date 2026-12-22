@@ -17,7 +17,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             </span>
             <span className="ml-2 hidden sm:inline">Jai Dwarkadhish — welcome to the land of Shri Krishna</span>
           </p>
-          <p className="hidden md:block">{b.hours}</p>
+          <p className="hidden md:block">
+            <span className="font-semibold text-haldi">24x7</span> support · {b.phone}
+          </p>
         </div>
       </div>
       <Header phone={b.phone} whatsapp={b.whatsapp} />

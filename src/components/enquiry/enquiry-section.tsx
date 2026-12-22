@@ -52,6 +52,16 @@ export async function EnquirySection({
                   {b.phone}
                 </a>
               </li>
+              {b.phone2 && (
+                <li>
+                  <a href={telLink(b.phone2)} className="inline-flex items-center gap-3 hover:text-kumkum">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-kumkum shadow-sm">
+                      <Phone className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    {b.phone2}
+                  </a>
+                </li>
+              )}
               <li>
                 <a href={`mailto:${b.email}`} className="inline-flex items-center gap-3 hover:text-kumkum">
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-kumkum shadow-sm">

@@ -4,6 +4,7 @@ import * as pkgFiles from "@/data/packages";
 import * as routeFiles from "@/data/routes";
 import * as misc from "@/data/misc";
 import { services } from "@/data/services";
+import { aboutPhoto, destinationPhoto, galleryPhotos, packagePhoto, vehiclePhotos } from "@/data/photos";
 import type { PageContent, PageKey } from "@/lib/page-blocks";
 
 /**
@@ -13,7 +14,8 @@ import type { PageContent, PageKey } from "@/lib/page-blocks";
 
 /* ---------------- vehicles ---------------- */
 export async function getPublishedVehicles(): Promise<Vehicle[]> {
-  return files.publishedVehicles();
+  // photos typed into src/data/vehicles.ts come first, then any uploaded to public/images/vehicles/<slug>/
+  return files.publishedVehicles().map((v) => ({ ...v, images: [...v.images, ...vehiclePhotos(v.slug, v.name)] }));
 }
 
 export async function getVehicleBySlug(slug: string) {
@@ -27,7 +29,7 @@ export async function getVehiclesBySlugs(slugs: string[]) {
 
 /* ---------------- packages ---------------- */
 export async function getPublishedPackages(): Promise<TourPackage[]> {
-  return pkgFiles.publishedPackages();
+  return pkgFiles.publishedPackages().map((p) => ({ ...p, image: p.image ?? packagePhoto(p.slug, p.name) }));
 }
 
 export async function getPackageBySlug(slug: string) {
@@ -50,7 +52,16 @@ export async function getRouteBySlug(slug: string) {
 
 /* ---------------- gallery ---------------- */
 export async function getGallery(): Promise<GalleryItem[]> {
-  return misc.gallery;
+  return [...misc.gallery, ...galleryPhotos];
+}
+
+/* ---------------- destinations & about photo ---------------- */
+export async function getDestinations() {
+  return misc.destinations.map((d) => ({ ...d, image: d.image ?? destinationPhoto(d.name) }));
+}
+
+export function getAboutPhoto() {
+  return aboutPhoto;
 }
 
 /* ---------------- testimonials ---------------- */

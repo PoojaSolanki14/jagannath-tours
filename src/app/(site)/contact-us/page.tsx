@@ -17,10 +17,11 @@ export default async function ContactPage() {
   const b = await getBusiness();
   const a = b.address;
   const cards = [
-    { icon: Phone, title: "Call us", value: b.phone, href: telLink(b.phone) },
+    { icon: Phone, title: "Call / WhatsApp", value: b.phone, href: telLink(b.phone) },
+    ...(b.phone2 ? [{ icon: Phone, title: "Other number", value: b.phone2, href: telLink(b.phone2) }] : []),
     { icon: Mail, title: "Email", value: b.email, href: `mailto:${b.email}` },
     { icon: MapPin, title: "Visit us", value: `${a.street}, ${a.city}, ${a.region} ${a.postalCode}` },
-    { icon: Clock, title: "Working hours", value: b.hours },
+    { icon: Clock, title: "Support", value: b.hours },
   ];
 
   return (

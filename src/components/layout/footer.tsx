@@ -53,6 +53,13 @@ export async function Footer() {
                 <Phone className="h-4 w-4 text-haldi" aria-hidden="true" /> {b.phone}
               </a>
             </li>
+            {b.phone2 && (
+              <li>
+                <a href={telLink(b.phone2)} className="flex items-center gap-3 hover:text-haldi">
+                  <Phone className="h-4 w-4 text-haldi" aria-hidden="true" /> {b.phone2}
+                </a>
+              </li>
+            )}
             <li>
               <a href={whatsappUrl(b.whatsapp)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-haldi">
                 <WhatsAppIcon className="h-4 w-4 text-haldi" /> WhatsApp us

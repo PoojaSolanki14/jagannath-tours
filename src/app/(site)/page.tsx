@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin, Quote, Star } from "lucide-react";
 import { services } from "@/data/services";
-import { getFaqGroups, getPageContent, getPublishedPackages, getPublishedVehicles, getTestimonials } from "@/services/content";
+import { getDestinations, getFaqGroups, getPageContent, getPublishedPackages, getPublishedVehicles, getTestimonials } from "@/services/content";
 import { pageMetadata } from "@/lib/seo";
-import { destinations, whyChooseUs } from "@/data/misc";
+import { whyChooseUs } from "@/data/misc";
 import { site } from "@/config/site";
 import { faqJsonLd } from "@/lib/seo";
 import { ButtonLink } from "@/components/ui/button";
@@ -29,12 +29,13 @@ export async function generateMetadata() {
 }
 
 export default async function HomePage() {
-  const [vehicles, packages, testimonials, faqGroups, hero] = await Promise.all([
+  const [vehicles, packages, testimonials, faqGroups, hero, destinations] = await Promise.all([
     getPublishedVehicles(),
     getPublishedPackages(),
     getTestimonials(),
     getFaqGroups(),
     getPageContent("home.hero"),
+    getDestinations(),
   ]);
   const heroText = hero?.fields ?? {};
   const generalFaqs = faqGroups.general ?? [];
@@ -95,7 +96,7 @@ export default async function HomePage() {
               </ButtonLink>
             </div>
             <ul style={{ "--d": 4 } as React.CSSProperties} className="rise mt-10 flex flex-wrap gap-2.5 text-sm">
-              {["Local drivers who know the temple timings", "Clean AC vehicles", "Quote on WhatsApp in minutes"].map((t, i) => (
+              {["Local drivers who know the temple timings", "Clean AC vehicles", "24x7 support"].map((t, i) => (
                 <li
                   key={t}
                   className={

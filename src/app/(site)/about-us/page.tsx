@@ -5,7 +5,7 @@ import { site } from "@/config/site";
 import { PageBanner, PhotoFrame, SectionHeading } from "@/components/ui/primitives";
 import { EnquirySection } from "@/components/enquiry/enquiry-section";
 import { paragraphs } from "@/components/rich-text";
-import { getPageContent } from "@/services/content";
+import { getAboutPhoto, getPageContent } from "@/services/content";
 
 export async function generateMetadata() {
   const c = await getPageContent("about.story");
@@ -51,7 +51,7 @@ export default async function AboutPage() {
               )}
             </div>
           </div>
-          <PhotoFrame alt="Our team and vehicles" label="Team & fleet photo" className="aspect-[4/3] rounded-[12px]" />
+          <PhotoFrame src={getAboutPhoto()?.src} alt={getAboutPhoto()?.alt ?? "Our team and vehicles"} label="Team & fleet photo" className="aspect-[4/3] rounded-[12px]" />
         </div>
       </section>
 

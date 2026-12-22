@@ -10,6 +10,9 @@ Tagline: *Your Journey, Our Responsibility*.
 
 ## Change the content
 
+**Photos:** just upload them to the right folder in `public/images/` and they appear automatically. Step-by-step guide for the owner: **[PHOTOS-GUIDE.md](PHOTOS-GUIDE.md)**.
+
+
 | What | Where |
 |---|---|
 | Phone, **WhatsApp number**, email, address, hours, map | `src/config/site.ts` (or `NEXT_PUBLIC_*` in `.env`, see `.env.example`) |

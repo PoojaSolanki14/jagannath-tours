@@ -42,6 +42,14 @@ export function businessJsonLd(b: Business) {
     url: absoluteUrl("/"),
     telephone: b.phone,
     email: b.email,
+    // open 24x7
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "00:00",
+      closes: "23:59",
+    },
+    contactPoint: [b.phone, b.phone2].filter(Boolean).map((t) => ({ "@type": "ContactPoint", telephone: t, contactType: "customer service", hoursAvailable: "Mo-Su 00:00-23:59" })),
     address: {
       "@type": "PostalAddress",
       streetAddress: a.street,

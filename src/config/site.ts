@@ -13,11 +13,13 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "en_IN",
 
-  // [placeholder] contact details
-  phone: process.env.NEXT_PUBLIC_PHONE ?? "+91 00000 00000",
+  // contact details — the main number is also the WhatsApp number
+  phone: process.env.NEXT_PUBLIC_PHONE || "+91 70160 90496",
+  /** second number, shown as "Other number" (leave "" to hide it) */
+  phone2: process.env.NEXT_PUBLIC_PHONE_2 ?? "+91 92270 78679",
   /** digits only, with country code, no plus sign — used for wa.me links */
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "910000000000",
-  email: process.env.NEXT_PUBLIC_EMAIL ?? "info@example.com",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "917016090496",
+  email: process.env.NEXT_PUBLIC_EMAIL || "info@example.com",
   address: {
     street: "[placeholder] Street address",
     city: "Dwarka",
@@ -25,7 +27,7 @@ export const site = {
     postalCode: "361335",
     country: "IN",
   },
-  hours: "[placeholder] Mon–Sun, 7:00 AM – 10:00 PM",
+  hours: "24x7 support — open all days",
   /** Google Maps embed URL for the contact page — replace with the exact office pin */
   mapEmbed:
     "https://www.google.com/maps?q=Dwarka,+Gujarat&output=embed",
