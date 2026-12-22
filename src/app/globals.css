@@ -1,26 +1,340 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ------------------------------------------------------------------
+   Jagannath Tours & Travels — design tokens
+   Colours of a Dwarka morning: kumkum (sindoor red), haldi (marigold),
+   chandan (sandalwood paper) and mor (peacock teal).
+   ------------------------------------------------------------------ */
+@theme {
+  --color-kumkum: #7a1f1f;
+  --color-kumkum-dark: #4f1414;
+  --color-kumkum-light: #962a24;
+  --color-haldi: #f2a51a;
+  --color-haldi-dark: #d68a0c;
+  --color-haldi-text: #8f5200; /* marigold text on light backgrounds (contrast safe) */
+  --color-haldi-soft: #fdf1d8;
+  --color-chandan: #f8ecd6;
+  --color-paper: #fffaf1;
+  --color-mor: #0f6b66;
+  --color-ink: #2b1d16;
+  --color-muted: #6a5647;
+  --color-line: #ead8bd;
+
+  --font-sans: var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-eczar), ui-serif, Georgia, serif;
+  --font-display: var(--font-yatra), var(--font-eczar), Georgia, serif;
+  --font-hand: var(--font-kalam), cursive;
+
+  --radius-btn: 4px;
+  --radius-card: 14px;
+  --shadow-soft: 0 1px 0 rgba(122, 31, 31, 0.06), 0 6px 18px -10px rgba(79, 20, 20, 0.25);
+  --shadow-lift: 0 18px 36px -16px rgba(79, 20, 20, 0.35);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip; /* decorations (toran sway, WhatsApp ring) never cause sideways scrolling */
+  }
+  body {
+    @apply bg-paper font-sans text-[16px] leading-relaxed text-ink antialiased md:text-[17px];
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1,
+  h2 {
+    @apply font-display font-normal tracking-normal text-kumkum;
+  }
+  h3,
+  h4 {
+    @apply font-serif font-semibold tracking-tight text-kumkum-dark;
+  }
+  :focus-visible {
+    outline: 2px dashed var(--color-haldi-dark);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-haldi);
+    color: var(--color-kumkum-dark);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-4 md:px-8;
+  }
+  .container-read {
+    @apply mx-auto w-full max-w-[960px] px-4 md:px-8;
+  }
+  .section {
+    @apply py-14 md:py-24;
+  }
+  /* small label above headings — handwritten, like a note in a travel diary */
+  .eyebrow {
+    @apply font-hand text-lg leading-none text-haldi md:text-xl;
+  }
+  .eyebrow-dark {
+    @apply font-hand text-lg leading-none text-haldi-text md:text-xl;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 text-[11px] font-semibold tracking-wider text-muted uppercase;
+  }
+  .card {
+    @apply rounded-[14px] border border-line bg-white shadow-[var(--shadow-soft)] transition duration-300 hover:border-haldi;
+  }
+  /* lotus-and-diamond divider under headings */
+  .ornament {
+    @apply h-4 w-[110px] bg-no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='16' viewBox='0 0 110 16'%3E%3Cpath d='M0 8h36M74 8h36' stroke='%23D68A0C' stroke-width='1.5'/%3E%3Cpath d='M38 8l4-4 4 4-4 4z M64 8l4-4 4 4-4 4z' fill='%237A1F1F'/%3E%3Cpath d='M55 1c3 3 3 8 0 13-3-5-3-10 0-13z' fill='%23F2A51A'/%3E%3Cpath d='M55 14c-3-1-7-3-8-7 4 0 7 3 8 7zM55 14c3-1 7-3 8-7-4 0-7 3-8 7z' fill='%23D68A0C'/%3E%3C/svg%3E");
+  }
+  .prose-page {
+    @apply space-y-4 text-muted;
+  }
+  .prose-page h2 {
+    @apply pt-4 text-2xl md:text-[28px];
+  }
+  .prose-page h3 {
+    @apply pt-2 text-xl;
+  }
+  .prose-page ul {
+    @apply list-disc space-y-1 pl-5 marker:text-haldi-dark;
+  }
+  .prose-page a {
+    @apply font-medium text-kumkum underline decoration-haldi underline-offset-4;
+  }
+  .todo {
+    @apply rounded bg-haldi-soft px-1.5 py-0.5 font-mono text-[0.85em] text-haldi-text;
+  }
+}
+
+/* ---------------- Indian motifs ---------------- */
+
+/* kumkum cloth with bandhani (tie-dye) dots from Gujarat */
+.bg-kumkum-pattern {
+  background-color: var(--color-kumkum);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cg fill='%23fff' fill-opacity='.16'%3E%3Ccircle cx='8' cy='5' r='1.4'/%3E%3Ccircle cx='8' cy='11' r='1.4'/%3E%3Ccircle cx='5' cy='8' r='1.4'/%3E%3Ccircle cx='11' cy='8' r='1.4'/%3E%3Ccircle cx='25' cy='22' r='1.4'/%3E%3Ccircle cx='25' cy='28' r='1.4'/%3E%3Ccircle cx='22' cy='25' r='1.4'/%3E%3Ccircle cx='28' cy='25' r='1.4'/%3E%3C/g%3E%3Cg fill='%23F2A51A' fill-opacity='.35'%3E%3Ccircle cx='8' cy='8' r='1.1'/%3E%3Ccircle cx='25' cy='25' r='1.1'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(170deg, var(--color-kumkum-light) 0%, var(--color-kumkum) 45%, var(--color-kumkum-dark) 100%);
+}
+
+/* faint lotus rangoli, laid over a surface */
+.mandala {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23F2A51A' stroke-opacity='.09' stroke-width='1'%3E%3Ccircle cx='80' cy='80' r='76'/%3E%3Ccircle cx='80' cy='80' r='70' stroke-dasharray='2 5'/%3E%3Cpath d='M80 18c12 18 12 44 0 62-12-18-12-44 0-62zM80 142c12-18 12-44 0-62-12 18-12 44 0 62zM18 80c18-12 44-12 62 0-18 12-44 12-62 0zM142 80c-18-12-44-12-62 0 18 12 44 12 62 0z'/%3E%3Cpath d='M36 36c20 4 38 22 44 44-22-6-40-24-44-44zM124 124c-20-4-38-22-44-44 22 6 40 24 44 44zM124 36c-4 20-22 38-44 44 6-22 24-40 44-44zM36 124c4-20 22-38 44-44-6 22-24 40-44 44z'/%3E%3Ccircle cx='80' cy='80' r='9'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* toran: the bunting of marigold flowers and mango leaves hung over Indian doorways */
+.toran {
+  height: 26px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='26' viewBox='0 0 44 26'%3E%3Cpath d='M0 3 Q11 7 22 3 T44 3' fill='none' stroke='%237A1F1F' stroke-width='1.4'/%3E%3Cpath d='M5 4.5 L11 20 L17 4.5 Q11 7 5 4.5z' fill='%23F2A51A'/%3E%3Ccircle cx='11' cy='22.5' r='1.6' fill='%237A1F1F'/%3E%3Cpath d='M28 3.6 C24 9 26 16 33 21 C37 15 36 8 28 3.6z' fill='%230F6B66'/%3E%3Cpath d='M28.5 4.5 L32.4 19.5' stroke='%23fdf1d8' stroke-width='.7'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 44px 26px;
+}
+
+/* zig-zag band in the style of hand-painted Indian trucks */
+.truck-band {
+  height: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Crect width='24' height='10' fill='%237A1F1F'/%3E%3Cpath d='M0 10 L6 2 L12 10 L18 2 L24 10z' fill='%23F2A51A'/%3E%3Cpath d='M0 10 L6 5.5 L12 10 L18 5.5 L24 10z' fill='%230F6B66'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 24px 10px;
+}
+
+/* scalloped edge hanging below a dark banner, like a carved jharokha arch */
+.scallop-bottom {
+  position: relative;
+}
+.scallop-bottom::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: 12px;
+  background: radial-gradient(circle at 12px 0, var(--color-kumkum-dark) 11px, transparent 11.5px) 0 0 / 24px 12px repeat-x;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* arch (jharokha) top */
+.arch {
+  border-radius: 999px 999px 10px 10px;
+}
+
+/* ticket: the photo half and the details half each get two half-moon notches */
+.ticket-top {
+  mask:
+    radial-gradient(circle 11px at 0 100%, #0000 98%, #000) intersect,
+    radial-gradient(circle 11px at 100% 100%, #0000 98%, #000);
+}
+.ticket-bottom {
+  mask:
+    radial-gradient(circle 11px at 0 0, #0000 98%, #000) intersect,
+    radial-gradient(circle 11px at 100% 0, #0000 98%, #000);
+}
+
+/* a rubber stamp */
+.stamp {
+  @apply inline-flex items-center justify-center rounded-full border-2 border-dashed font-hand leading-none whitespace-pre-line;
+  transform: rotate(-12deg);
+}
+
+/* postcard with a white border */
+.postcard {
+  @apply bg-white p-2.5 pb-4 shadow-[0_14px_30px_-18px_rgba(79,20,20,0.55)] transition duration-300;
+}
+.postcard:hover {
+  rotate: 0deg !important;
+  translate: 0 -6px;
+}
+
+/* brush-stroke highlight under a word */
+.brush {
+  background-image: linear-gradient(100deg, transparent 2%, rgba(242, 165, 26, 0.55) 4%, rgba(242, 165, 26, 0.45) 92%, transparent 96%);
+  background-size: 100% 0.38em;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  padding-inline: 0.08em;
+}
+
+/* the temple flag (dhwaja) gently waving */
+@keyframes dhwaja {
+  0%, 100% { transform: skewY(0deg) scaleX(1); }
+  50% { transform: skewY(-6deg) scaleX(0.94); }
+}
+.dhwaja {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: dhwaja 2.8s ease-in-out infinite;
+}
+
+/* ---------------- Motion ---------------- */
+
+/* hero lines rise in one after another on page load */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--d, 0) * 120ms);
+}
+
+/* toran sways a little, as if in the sea breeze */
+@keyframes sway {
+  0%, 100% { transform: skewX(0deg); }
+  50% { transform: skewX(3deg); }
+}
+.toran-sway {
+  transform-origin: top;
+  animation: sway 5s ease-in-out infinite;
+}
+
+/* diya flame */
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1) rotate(-2deg); opacity: 1; }
+  30% { transform: scale(0.92, 1.08) rotate(2deg); opacity: 0.9; }
+  60% { transform: scale(1.05, 0.95) rotate(-1deg); opacity: 1; }
+}
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 1.6s ease-in-out infinite;
+}
+
+/* LED destination board, like the front of a state-transport bus */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+.led {
+  color: #ffb238;
+  text-shadow: 0 0 6px rgba(255, 166, 0, 0.75), 0 0 16px rgba(255, 120, 0, 0.35);
+}
+
+/* gentle ring around the floating WhatsApp button */
+@keyframes ping-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  80%, 100% { transform: scale(1.7); opacity: 0; }
+}
+.ping-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #1fa855;
+  animation: ping-ring 2.6s ease-out infinite;
+  z-index: -1;
+}
+
+/* new stop added to the yatra planner */
+@keyframes pop-in {
+  from { opacity: 0; transform: translateX(-14px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.pop-in {
+  animation: pop-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1.2) both;
+}
+
+/* scroll-driven effects (modern browsers; others simply show everything) */
+.road-progress {
+  display: none;
+}
+@supports (animation-timeline: view()) {
+  @keyframes reveal-up {
+    from { opacity: 0; transform: translateY(36px); }
+    to { opacity: 1; transform: none; }
+  }
+  .reveal {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--i, 0) * 6%) entry calc(45% + var(--i, 0) * 6%);
+  }
+  @keyframes stamp-in {
+    from { opacity: 0; transform: rotate(-12deg) scale(1.9); }
+    to { opacity: 1; transform: rotate(-12deg) scale(1); }
+  }
+  .stamp-in {
+    animation: stamp-in linear both;
+    animation-timeline: view();
+    animation-range: entry 40% entry 90%;
+  }
+
+  /* a little tempo drives along the header as the page scrolls */
+  @keyframes drive {
+    from { left: 0; }
+    to { left: calc(100% - 34px); }
+  }
+  .road-progress {
+    display: block;
+  }
+  .road-progress .tempo {
+    animation: drive linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+  .road-progress {
+    display: none !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
 }

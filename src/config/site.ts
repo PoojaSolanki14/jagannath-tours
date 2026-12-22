@@ -1,0 +1,77 @@
+/**
+ * Business details used across the whole site. Change the phone, WhatsApp
+ * number, email, address, hours, map and social links here (or set the
+ * NEXT_PUBLIC_* variables in .env). Enquiry forms send their message to the
+ * WhatsApp number below.
+ */
+export const site = {
+  name: "Jagannath Tours & Travels",
+  shortName: "Jagannath Tours",
+  tagline: "Your Journey, Our Responsibility",
+  description:
+    "Tempo Traveller hire, Dwarka tour packages, airport pickup & drop, outstation taxi and corporate travel from Dwarka, Gujarat.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  locale: "en_IN",
+
+  // [placeholder] contact details
+  phone: process.env.NEXT_PUBLIC_PHONE ?? "+91 00000 00000",
+  /** digits only, with country code, no plus sign — used for wa.me links */
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "910000000000",
+  email: process.env.NEXT_PUBLIC_EMAIL ?? "info@example.com",
+  address: {
+    street: "[placeholder] Street address",
+    city: "Dwarka",
+    region: "Gujarat",
+    postalCode: "361335",
+    country: "IN",
+  },
+  hours: "[placeholder] Mon–Sun, 7:00 AM – 10:00 PM",
+  /** Google Maps embed URL for the contact page — replace with the exact office pin */
+  mapEmbed:
+    "https://www.google.com/maps?q=Dwarka,+Gujarat&output=embed",
+  social: {
+    instagram: "", // TODO(content)
+    facebook: "", // TODO(content)
+  },
+} as const;
+
+
+export type NavItem = { label: string; href: string; children?: NavItem[] };
+
+export const mainNav: NavItem[] = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about-us" },
+  {
+    label: "Services",
+    href: "/services",
+    children: [
+      { label: "Tempo Traveller", href: "/services/tempo-traveller" },
+      { label: "Tour Packages", href: "/services/tour-packages" },
+      { label: "Airport Pickup & Drop", href: "/services/airport-transfer" },
+      { label: "Outstation Taxi", href: "/services/outstation-taxi" },
+      { label: "Corporate Travel", href: "/services/corporate-travel" },
+    ],
+  },
+  { label: "Tour Packages", href: "/packages" },
+  { label: "Vehicles", href: "/vehicles" },
+  { label: "Routes", href: "/routes" },
+  { label: "Contact", href: "/contact-us" },
+];
+
+export const footerLinks = {
+  quick: [
+    { label: "About Us", href: "/about-us" },
+    { label: "Vehicles", href: "/vehicles" },
+    { label: "Tour Packages", href: "/packages" },
+    { label: "Routes", href: "/routes" },
+    { label: "Gallery", href: "/gallery" },
+    { label: "Testimonials", href: "/testimonials" },
+    { label: "FAQ", href: "/faq" },
+    { label: "Contact Us", href: "/contact-us" },
+  ],
+  policies: [
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms & Conditions", href: "/terms-and-conditions" },
+    { label: "Cancellation Policy", href: "/cancellation-policy" },
+  ],
+};

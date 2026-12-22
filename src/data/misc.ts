@@ -1,0 +1,59 @@
+import type { Destination, Faq, GalleryItem, Testimonial } from "@/types/content";
+
+/** General FAQs used on the homepage and /faq. TODO(content): review every answer. */
+export const generalFaqs: Faq[] = [
+  {
+    question: "How do I book a vehicle or tour?",
+    answer:
+      "Fill in the enquiry form on any page and press the WhatsApp button. WhatsApp opens with your trip details ready to send to us, and our team replies there with a quotation.",
+  },
+  {
+    question: "Do you show prices online?",
+    answer:
+      "Some vehicles and packages show a fixed price. Others are quoted on request, because the final price depends on dates, distance, group size and season.",
+  },
+  {
+    question: "Which areas do you serve?",
+    answer:
+      "We are based in Dwarka, Gujarat and serve local sightseeing, airport transfers and outstation trips. See our Routes page for common journeys.",
+  },
+  {
+    question: "Is an advance payment required?",
+    answer: "TODO(content): describe your advance payment policy.",
+  },
+  {
+    question: "What is your cancellation policy?",
+    answer: "Please see our Cancellation Policy page for details.",
+  },
+  {
+    question: "Can I customise a tour package?",
+    answer: "Yes. Every package can be adjusted to your dates, group size and the places you want to visit.",
+  },
+];
+
+/**
+ * Only genuine testimonials, shared with the customer's permission.
+ * The homepage section and /testimonials stay hidden/empty until this has entries.
+ */
+export const testimonials: Testimonial[] = [];
+
+/** TODO(content): add real fleet and destination photos under /public/images/gallery/. */
+export const gallery: GalleryItem[] = [];
+
+/** Places near Dwarka. TODO(content): keep only the places you actually serve. */
+export const destinations: Destination[] = [
+  { name: "Dwarkadhish Temple", text: "The heart of Dwarka and one of the Char Dham." },
+  { name: "Bet Dwarka", text: "Island temple reached by a short boat crossing from Okha." },
+  { name: "Nageshwar Jyotirlinga", text: "One of the twelve Jyotirlingas of Lord Shiva." },
+  { name: "Shivrajpur Beach", text: "A clean Blue Flag beach a short drive from Dwarka." },
+  { name: "Somnath", text: "The first of the twelve Jyotirlingas, on the Saurashtra coast." },
+  { name: "Porbandar", text: "Birthplace of Mahatma Gandhi and home of Kirti Mandir." },
+];
+
+export const whyChooseUs = [
+  { title: "Local to Dwarka", text: "Based in Dwarka, we know the temples, timings and roads." },
+  { title: "Clean, comfortable vehicles", text: "Well-maintained cars and Tempo Travellers for every group size." },
+  { title: "Experienced drivers", text: "Courteous drivers comfortable on local and highway routes." },
+  { title: "Clear quotations", text: "Every quotation lists what is included — no surprises." },
+  { title: "Quick response", text: "Send an enquiry and continue on WhatsApp straight away." },
+];
