@@ -9,7 +9,7 @@ You **upload photos into the right folder on GitHub**, and the website updates i
 
 ## Before you start (one time)
 
-1. Open **https://github.com/jay-pandya8829/jagannath-tours**
+1. Open **https://github.com/PoojaSolanki14/jagannath-tours**
 2. Sign in to GitHub (top right, **Sign in**) with the account that owns the website.
 3. Save this page as a bookmark.
 
@@ -57,7 +57,7 @@ Rename your photo to **exactly** one of these before uploading:
 
 ## ➕ Add a photo
 
-1. Open https://github.com/jay-pandya8829/jagannath-tours and click your way to the right folder (see the table above).
+1. Open https://github.com/PoojaSolanki14/jagannath-tours and click your way to the right folder (see the table above).
    *Example:* `public` → `images` → `vehicles` → `tempo-traveller-12-seater`
 2. Click **Add file** (top right) → **Upload files**.
 3. Drag your photos into the box, or click **choose your files**.
