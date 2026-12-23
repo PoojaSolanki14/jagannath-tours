@@ -16,8 +16,8 @@ export default function CancellationPage() {
       </p>
       <h2>Postponing or extending your trip</h2>
       <p>
-        Contact us by phone, WhatsApp or email as soon as your plans change, and tell us the new dates you want. New dates depend on
-        vehicle availability. We will confirm any change in fare with you before it applies.
+        <strong>Tell us at least {site.dateChangeDays} days before your trip</strong> by phone, WhatsApp or email, with the new dates
+        you want. New dates depend on vehicle availability. We will confirm any change in fare with you before it applies.
       </p>
       <h2>If you cancel</h2>
       <p>The {site.advancePercent}% advance and any other amount you have paid will not be refunded.</p>

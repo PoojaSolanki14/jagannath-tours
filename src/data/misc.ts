@@ -28,7 +28,7 @@ export const generalFaqs: Faq[] = [
   },
   {
     question: "Can I get a refund if I cancel?",
-    answer: "No. There is no refund if you cancel, but you can postpone or extend your travel date. New dates depend on vehicle availability.",
+    answer: `No. There is no refund if you cancel, but you can postpone or extend your travel date. Tell us at least ${site.dateChangeDays} days before your trip. New dates depend on vehicle availability.`,
   },
   {
     question: "Can I customise a tour package?",
@@ -47,7 +47,7 @@ export const gallery: GalleryItem[] = [];
 
 /** Places near Dwarka. TODO(content): keep only the places you actually serve. */
 export const destinations: Destination[] = [
-  { name: "Bet Dwarka", text: "Island temple reached by a short boat crossing from Okha." },
+  { name: "Bet Dwarka", text: "Island temple reached by road over the Sudarshan Setu bridge." },
   { name: "Nageshwar Jyotirlinga", text: "One of the twelve Jyotirlingas of Lord Shiva." },
   { name: "Shivrajpur Beach", text: "A clean Blue Flag beach a short drive from Dwarka." },
   { name: "Somnath", text: "The first of the twelve Jyotirlingas, on the Saurashtra coast." },

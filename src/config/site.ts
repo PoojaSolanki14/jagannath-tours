@@ -32,6 +32,8 @@ export const site = {
   },
   /** advance needed to confirm a booking, in percent; shown across the site */
   advancePercent: 50,
+  /** how many days before the trip a customer must ask to change the date */
+  dateChangeDays: 2,
   hours: "24x7 support — open all days",
   /** Google Maps embed URL for the contact page — replace with the exact office pin */
   mapEmbed:

@@ -43,7 +43,8 @@ export default function TermsPage() {
       </ul>
       <h2>Cancellations</h2>
       <p>
-        There is no refund if you cancel, but you can postpone or extend your travel date. See our{" "}
+        There is no refund if you cancel, but you can postpone or extend your travel date if you tell us at least{" "}
+        {site.dateChangeDays} days before your trip. See our{" "}
         <a href="/cancellation-policy">Cancellation Policy</a>.
       </p>
     </PolicyPage>

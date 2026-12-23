@@ -13,7 +13,7 @@ const STOPS = [
   { name: "Rukmini Devi Temple", note: "Near Dwarka" },
   { name: "Nageshwar Jyotirlinga", note: "Jyotirlinga" },
   { name: "Gopi Talav", note: "On the Bet road" },
-  { name: "Bet Dwarka", note: "Boat from Okha" },
+  { name: "Bet Dwarka", note: "By Sudarshan Setu" },
   { name: "Shivrajpur Beach", note: "Blue Flag beach" },
   { name: "Porbandar", note: "Kirti Mandir" },
   { name: "Somnath", note: "Jyotirlinga" },
