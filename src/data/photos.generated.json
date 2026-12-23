@@ -47,6 +47,12 @@
         "src": "/images/vehicles/toyota-glanza/01-front.jpg",
         "alt": "Front"
       }
+    ],
+    "urbania-12-seater": [
+      {
+        "src": "/images/vehicles/urbania-12-seater/01-front.jpg",
+        "alt": "Front"
+      }
     ]
   },
   "packages": {},

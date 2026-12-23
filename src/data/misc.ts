@@ -23,8 +23,8 @@ export const generalFaqs: Faq[] = [
     answer: `Yes. You pay ${site.advancePercent}% of the total fare in advance to confirm your booking.`,
   },
   {
-    question: "What is your cancellation policy?",
-    answer: "Please see our Cancellation Policy page for details.",
+    question: "Can I get a refund if I cancel?",
+    answer: "No. There is no refund if you cancel, but you can postpone or extend your travel date. New dates depend on vehicle availability.",
   },
   {
     question: "Can I customise a tour package?",

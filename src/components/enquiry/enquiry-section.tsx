@@ -64,7 +64,7 @@ export async function EnquirySection({
                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-navy">
                       <Mail className="h-4 w-4" aria-hidden="true" />
                     </span>
-                    {b.email}
+                    <span className="min-w-0 wrap-anywhere">{b.email}</span>
                   </a>
                 </li>
               )}

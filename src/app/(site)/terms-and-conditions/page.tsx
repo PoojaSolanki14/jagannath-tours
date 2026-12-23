@@ -35,7 +35,8 @@ export default function TermsPage() {
       </ul>
       <h2>Cancellations</h2>
       <p>
-        See our <a href="/cancellation-policy">Cancellation Policy</a>.
+        There is no refund if you cancel, but you can postpone or extend your travel date. See our{" "}
+        <a href="/cancellation-policy">Cancellation Policy</a>.
       </p>
     </PolicyPage>
   );

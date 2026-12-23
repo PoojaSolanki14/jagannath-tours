@@ -32,7 +32,7 @@ export async function Footer() {
           <ul className="space-y-3 text-[15px]">
             <li className="flex gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-navy" aria-hidden="true" />
-              <span>{addressLine(b.address)}</span>
+              <span className="min-w-0">{addressLine(b.address)}</span>
             </li>
             {b.owners.map((o) => (
               <li key={o.phone}>
@@ -53,7 +53,8 @@ export async function Footer() {
             {b.email && (
               <li>
                 <a href={`mailto:${b.email}`} className="flex items-center gap-3 hover:text-brand">
-                  <Mail className="h-4 w-4 text-navy" aria-hidden="true" /> {b.email}
+                  <Mail className="h-4 w-4 shrink-0 text-navy" aria-hidden="true" />
+                  <span className="min-w-0 wrap-anywhere">{b.email}</span>
                 </a>
               </li>
             )}

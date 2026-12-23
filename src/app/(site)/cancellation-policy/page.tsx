@@ -4,26 +4,23 @@ import { PolicyPage } from "@/components/policy-page";
 
 export const metadata = pageMetadata({
   title: "Cancellation Policy",
-  description: `Cancellation and refund policy for bookings with ${site.name}.`,
+  description: `Bookings with ${site.name} are not refunded if you cancel, but you can postpone or extend your travel date.`,
   path: "/cancellation-policy",
 });
 
-/* TODO(content): write the real refund rules, e.g. how much is refunded and how many days before travel. */
 export default function CancellationPage() {
   return (
     <PolicyPage title="Cancellation Policy" pageKey="policy.cancellation">
-      <p>We understand plans change. This page explains how cancellations and refunds work.</p>
-      <h2>How to cancel</h2>
       <p>
-        Contact us by phone, WhatsApp or email with your booking reference number. Your cancellation is effective from the
-        time we receive it.
+        <strong>There is no refund if you cancel your booking. You can postpone or extend your travel date instead.</strong>
       </p>
-      <h2>Refunds</h2>
+      <h2>Postponing or extending your trip</h2>
       <p>
-        Refund terms depend on your booking. Please ask us for the terms that apply to you before you pay the {site.advancePercent}% advance.
+        Contact us by phone, WhatsApp or email as soon as your plans change, and tell us the new dates you want. New dates depend on
+        vehicle availability. We will confirm any change in fare with you before it applies.
       </p>
-      <h2>Changes to bookings</h2>
-      <p>We will try to accommodate date or vehicle changes, subject to availability. Any change in fare will be confirmed before it applies.</p>
+      <h2>If you cancel</h2>
+      <p>The {site.advancePercent}% advance and any other amount you have paid will not be refunded.</p>
       <h2>Cancellation by us</h2>
       <p>If we must cancel a confirmed booking, we will offer an alternative vehicle or a full refund of the amount you paid.</p>
     </PolicyPage>

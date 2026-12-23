@@ -50,9 +50,9 @@ export default async function ContactPage() {
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-mist text-navy">
                     <I className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span>
+                  <span className="min-w-0">
                     <span className="block text-sm text-muted">{title}</span>
-                    <span className="block text-lg font-semibold text-navy">{value}</span>
+                    <span className="block text-lg font-semibold text-navy wrap-anywhere">{value}</span>
                   </span>
                 </>
               );
@@ -87,7 +87,7 @@ export default async function ContactPage() {
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
-          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name} ${a.city}`)}`} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm font-semibold text-navy underline decoration-brand underline-offset-4">
+          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`ICICI Bank, ${addressLine(a).replace(/^Opp\. ICICI Bank, /, "")}`)}`} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm font-semibold text-navy underline decoration-brand underline-offset-4">
             Open in Google Maps
           </a>
         </div>

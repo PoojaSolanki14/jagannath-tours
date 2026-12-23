@@ -22,9 +22,9 @@ export const site = {
   phone2: process.env.NEXT_PUBLIC_PHONE_2 ?? "+91 92270 78679",
   /** digits only, with country code, no plus sign — used for wa.me links */
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "917016090496",
-  email: process.env.NEXT_PUBLIC_EMAIL || "info@example.com",
+  email: process.env.NEXT_PUBLIC_EMAIL || "jagannathtoursandtravels8829@gmail.com",
   address: {
-    street: "[placeholder] Street address",
+    street: "Opp. ICICI Bank, Bhadrakali Road",
     city: "Dwarka",
     region: "Gujarat",
     postalCode: "361335",
@@ -35,7 +35,7 @@ export const site = {
   hours: "24x7 support — open all days",
   /** Google Maps embed URL for the contact page — replace with the exact office pin */
   mapEmbed:
-    "https://www.google.com/maps?q=Dwarka,+Gujarat&output=embed",
+    "https://www.google.com/maps?q=ICICI+Bank,+Bhadrakali+Road,+Dwarka,+Gujarat+361335&output=embed",
   social: {
     instagram: "", // TODO(content)
     facebook: "", // TODO(content)

@@ -77,7 +77,7 @@ export function AdvanceNote({ className }: { className?: string }) {
       </span>
       <p className="leading-snug">
         <strong className="block text-lg font-bold text-navy">{site.advancePercent}% advance payment</strong>
-        <span className="text-[15px] text-ink">Pay {site.advancePercent}% of the total fare first to confirm your booking.</span>
+        <span className="text-[15px] text-ink">Pay {site.advancePercent}% of the total fare first to confirm your booking. No refund if you cancel, but you can postpone or extend your date.</span>
       </p>
     </div>
   );
