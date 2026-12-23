@@ -120,4 +120,10 @@ export type Testimonial = {
 
 export type GalleryItem = { src: string; alt: string; category: "Fleet" | "Destinations" | "Team" | "Trips" };
 
-export type Destination = { name: string; text: string; image?: string };
+export type Destination = {
+  name: string;
+  text: string;
+  image?: string;
+  /** shown under the photo when its licence asks for a credit; remove it if you replace the photo */
+  credit?: { text: string; source: string; licence: string; licenceUrl: string };
+};

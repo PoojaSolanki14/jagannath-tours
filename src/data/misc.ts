@@ -51,7 +51,17 @@ export const destinations: Destination[] = [
   { name: "Nageshwar Jyotirlinga", text: "One of the twelve Jyotirlingas of Lord Shiva." },
   { name: "Shivrajpur Beach", text: "A clean Blue Flag beach a short drive from Dwarka." },
   { name: "Somnath", text: "The first of the twelve Jyotirlingas, on the Saurashtra coast." },
-  { name: "Porbandar", text: "Birthplace of Mahatma Gandhi and home of Kirti Mandir." },
+  {
+    name: "Porbandar",
+    text: "Birthplace of Mahatma Gandhi and home of Kirti Mandir.",
+    // credit for public/images/destinations/porbandar.jpg — remove it if you replace that photo
+    credit: {
+      text: "Basavaraj M (cropped)",
+      source: "https://commons.wikimedia.org/wiki/File:Kirti_Mandir_4.jpg",
+      licence: "CC BY-SA 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+  },
 ];
 
 export const whyChooseUs = [
