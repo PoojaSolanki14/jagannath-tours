@@ -8,13 +8,11 @@ import { slugify } from "./photos";
 const art = (name: string) => `/images/art/${name}.svg`;
 
 const byCategory: Record<Vehicle["category"], string> = {
-  "Tempo Traveller": "tempo-traveller-12-seater",
-  "Mini Bus": "mini-bus",
-  SUV: "suv-7-seater",
-  Sedan: "sedan-4-seater",
-  Luxury: "sedan-4-seater",
+  Van: "urbania-12-seater",
+  "Tempo Traveller": "tempo-traveller-20-seater",
+  Car: "innova-crysta",
 };
-const drawnVehicles = [...Object.values(byCategory), "tempo-traveller-17-seater"];
+const drawnVehicles = [...Object.values(byCategory), "kia-7-seater"];
 const drawnPlaces = ["dwarkadhish-temple", "bet-dwarka", "nageshwar-jyotirlinga", "shivrajpur-beach", "somnath", "porbandar"];
 
 const packageScenes: Record<string, string> = {

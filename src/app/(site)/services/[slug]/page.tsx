@@ -30,7 +30,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
   const showVehicles = service.slug !== "tour-packages";
   const vehicles = (await getPublishedVehicles())
-    .filter((v) => (service.slug === "tempo-traveller" ? v.category === "Tempo Traveller" || v.category === "Mini Bus" : true))
+    .filter((v) => (service.slug === "tempo-traveller" ? v.category !== "Car" : true))
     .slice(0, 3);
   const pkgs = service.slug === "tour-packages" ? (await getPublishedPackages()).slice(0, 3) : [];
 

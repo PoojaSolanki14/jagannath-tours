@@ -54,7 +54,7 @@ export type Service = {
   seoDescription: string;
 };
 
-export type VehicleCategory = "Tempo Traveller" | "Sedan" | "SUV" | "Mini Bus" | "Luxury";
+export type VehicleCategory = "Van" | "Tempo Traveller" | "Car";
 
 export type Vehicle = {
   slug: string;

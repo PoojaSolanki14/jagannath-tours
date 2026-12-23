@@ -6,7 +6,7 @@ import { EnquirySection } from "@/components/enquiry/enquiry-section";
 
 export const metadata = pageMetadata({
   title: "Our Vehicles",
-  description: "Tempo Travellers, SUVs, sedans and mini buses for hire in Dwarka. Compare seating, AC and luggage, then enquire.",
+  description: "Force Urbania, 20 seater Tempo Traveller, Innova Crysta and Kia 7 seater for hire in Dwarka. Compare seating, then enquire.",
   path: "/vehicles",
 });
 

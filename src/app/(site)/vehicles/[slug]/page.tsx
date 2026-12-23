@@ -135,7 +135,7 @@ export default async function VehiclePage({ params }: PageProps<"/vehicles/[slug
       <EnquirySection
         title={`Enquire about the ${vehicle.name}`}
         whatsappMessage={`Hello, I would like a quotation for the ${vehicle.name}.`}
-        form={{ defaultService: vehicle.category === "Tempo Traveller" ? "tempo-traveller" : "outstation-taxi", vehicleSlug: vehicle.slug }}
+        form={{ defaultService: vehicle.category !== "Car" ? "tempo-traveller" : "outstation-taxi", vehicleSlug: vehicle.slug }}
       />
       <JsonLd
         data={breadcrumbJsonLd([

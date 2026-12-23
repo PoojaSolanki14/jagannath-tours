@@ -106,7 +106,7 @@ export default async function HomePage() {
       <section className="section">
         <div className="container-page">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <SectionHeading eyebrow="Our vehicles" title="A seat for everyone in the family" text="From a sedan for two to a mini bus for the whole group." className="mb-0" />
+            <SectionHeading eyebrow="Our vehicles" title="A seat for everyone in the family" text="From a 7 seater car to a 20 seater Tempo Traveller." className="mb-0" />
             <MoreLink href="/vehicles">View all vehicles</MoreLink>
           </div>
           <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Browse by service">

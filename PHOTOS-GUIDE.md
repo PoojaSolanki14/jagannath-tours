@@ -37,11 +37,10 @@ Until you upload a photo, the website shows a drawing in its place. Your photo r
 ### Vehicle folders
 | Folder name | Vehicle |
 |---|---|
-| `tempo-traveller-12-seater` | Tempo Traveller (12 Seater) |
-| `tempo-traveller-17-seater` | Tempo Traveller (17 Seater) |
-| `suv-7-seater` | SUV (6–7 Seater) |
-| `sedan-4-seater` | Sedan (4 Seater) |
-| `mini-bus` | Mini Bus |
+| `urbania-12-seater` | Force Urbania (12 Seater) |
+| `kia-7-seater` | Kia (7 Seater) |
+| `tempo-traveller-20-seater` | Tempo Traveller (20 Seater) |
+| `innova-crysta` | Toyota Innova Crysta |
 
 ### Package folders
 | Folder name | Package |
@@ -61,7 +60,7 @@ Rename your photo to **exactly** one of these before uploading:
 ## ➕ Add a photo
 
 1. Open https://github.com/PoojaSolanki14/jagannath-tours and click your way to the right folder (see the table above).
-   *Example:* `public` → `images` → `vehicles` → `tempo-traveller-12-seater`
+   *Example:* `public` → `images` → `vehicles` → `urbania-12-seater`
 2. Click **Add file** (top right) → **Upload files**.
 3. Drag your photos into the box, or click **choose your files**.
 4. Scroll down and click the green **Commit changes** button.

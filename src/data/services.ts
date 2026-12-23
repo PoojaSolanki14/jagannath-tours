@@ -140,7 +140,7 @@ export const services: Service[] = publish<Service[]>([
     ],
     benefits: [
       { title: "One-way or round trip", text: "Pay for the journey you actually need.", icon: "route" },
-      { title: "Choice of vehicles", text: "Sedans, SUVs and Tempo Travellers depending on group size.", icon: "car" },
+      { title: "Choice of vehicles", text: "Kia, Innova Crysta, Urbania or Tempo Traveller, depending on group size.", icon: "car" },
       { title: "Experienced drivers", text: "Comfortable with long-distance highway driving.", icon: "shield" },
       { title: "Transparent pricing", text: "Tolls, permits and allowances explained upfront.", icon: "wallet" },
     ],
@@ -164,7 +164,7 @@ export const services: Service[] = publish<Service[]>([
     ],
     seoTitle: "Outstation Taxi from Dwarka",
     seoDescription:
-      "Book an outstation taxi from Dwarka — one-way, round trip or multi-city. Sedans, SUVs and Tempo Travellers.",
+      "Book an outstation taxi from Dwarka — one-way, round trip or multi-city. Kia, Innova Crysta, Urbania and Tempo Traveller.",
   },
   {
     slug: "corporate-travel",
