@@ -1,6 +1,6 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/config/site";
-import { getBusiness } from "@/services/settings";
+import { addressLine, getBusiness } from "@/services/settings";
 import { pageMetadata } from "@/lib/seo";
 import { telLink, whatsappUrl } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/ui/icons";
@@ -19,14 +19,14 @@ export default async function ContactPage() {
   const cards = [
     { icon: Phone, title: "Call / WhatsApp", value: b.phone, href: telLink(b.phone) },
     ...(b.phone2 ? [{ icon: Phone, title: "Other number", value: b.phone2, href: telLink(b.phone2) }] : []),
-    { icon: Mail, title: "Email", value: b.email, href: `mailto:${b.email}` },
-    { icon: MapPin, title: "Visit us", value: `${a.street}, ${a.city}, ${a.region} ${a.postalCode}` },
+    ...(b.email ? [{ icon: Mail, title: "Email", value: b.email, href: `mailto:${b.email}` }] : []),
+    { icon: MapPin, title: "Visit us", value: addressLine(a) },
     { icon: Clock, title: "Support", value: b.hours },
   ];
 
   return (
     <>
-      <PageBanner eyebrow="Contact" title="We'd love to plan your journey" subtitle="Call, message us on WhatsApp, or send an enquiry and we will reply with a quotation." />
+      <PageBanner eyebrow="Contact" title="We'd love to plan your journey" subtitle="Call, message us on WhatsApp or send an enquiry and we will reply with a quotation." />
 
       <section className="section">
         <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.25fr]">
@@ -35,7 +35,7 @@ export default async function ContactPage() {
               href={whatsappUrl(b.whatsapp, `Hello ${site.name}, I would like to enquire about a trip.`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-4 rounded-[12px] bg-[#1fa855] p-5 text-white transition hover:bg-[#178a45]"
+              className="flex items-center gap-4 rounded-md bg-[#178044] p-5 text-white transition hover:bg-[#126a38]"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/15">
                 <WhatsAppIcon className="h-6 w-6" />
@@ -48,12 +48,12 @@ export default async function ContactPage() {
             {cards.map(({ icon: I, title, value, href }) => {
               const body = (
                 <>
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-kumkum text-haldi">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-mist text-navy">
                     <I className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span>
-                    <span className="block text-xs font-semibold tracking-wider text-muted uppercase">{title}</span>
-                    <span className="mt-0.5 block font-medium text-kumkum">{value}</span>
+                    <span className="block text-sm text-muted">{title}</span>
+                    <span className="block text-lg font-semibold text-navy">{value}</span>
                   </span>
                 </>
               );
@@ -69,17 +69,16 @@ export default async function ContactPage() {
             })}
           </div>
 
-          <div className="rounded-[12px] border border-line bg-white p-5 shadow-[var(--shadow-soft)] md:p-8">
-            <h2 className="text-2xl md:text-3xl">Send an enquiry</h2>
-            <div className="ornament mt-3 mb-6" />
+          <div className="rounded-md border border-line bg-white p-5 shadow-[var(--shadow-soft)] md:p-8">
+            <h2 className="mb-6 text-2xl md:text-3xl">Send an enquiry</h2>
             <EnquiryForm />
           </div>
         </div>
       </section>
 
-      <section className="bg-chandan">
+      <section className="bg-mist">
         <div className="container-page py-12 md:py-16">
-          <div className="overflow-hidden rounded-[12px] border border-line shadow-[var(--shadow-soft)]">
+          <div className="overflow-hidden rounded-md border border-line shadow-[var(--shadow-soft)]">
             <iframe
               title={`Map showing ${site.name} in Dwarka`}
               src={b.mapEmbed}
@@ -88,7 +87,7 @@ export default async function ContactPage() {
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
-          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name} ${a.city}`)}`} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm font-semibold text-kumkum underline decoration-haldi underline-offset-4">
+          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name} ${a.city}`)}`} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm font-semibold text-navy underline decoration-brand underline-offset-4">
             Open in Google Maps
           </a>
         </div>

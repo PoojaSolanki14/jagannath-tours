@@ -16,9 +16,9 @@ export default async function VehiclesPage() {
       <PageBanner
         eyebrow="Our fleet"
         title="Vehicles for every group"
-        subtitle="Compare seating, AC and luggage space, then send an enquiry for a quotation."
+        subtitle="Compare seating and AC, then send an enquiry for a quotation."
       />
-      <section className="section bg-chandan">
+      <section className="section">
         <div className="container-page">
           <VehicleBrowser vehicles={await getPublishedVehicles()} />
         </div>

@@ -11,6 +11,7 @@ const data = photos as {
   destinations: Record<string, string>;
   gallery: { src: string; alt: string; category: "Fleet" | "Destinations" | "Team" | "Trips" }[];
   about: Img | null;
+  hero: string | null;
 };
 
 export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -28,3 +29,5 @@ export const destinationPhoto = (name: string): string | undefined => data.desti
 export const galleryPhotos = data.gallery;
 
 export const aboutPhoto = data.about;
+
+export const heroPhoto = data.hero;

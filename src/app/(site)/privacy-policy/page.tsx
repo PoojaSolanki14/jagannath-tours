@@ -8,9 +8,10 @@ export const metadata = pageMetadata({
   path: "/privacy-policy",
 });
 
+/* TODO(content): confirm how long enquiry records are kept. */
 export default function PrivacyPolicyPage() {
   return (
-    <PolicyPage title="Privacy Policy" updated="[placeholder] date" pageKey="policy.privacy">
+    <PolicyPage title="Privacy Policy" pageKey="policy.privacy">
       <p>
         {site.name} (&quot;we&quot;, &quot;us&quot;) respects your privacy. This policy explains what information we collect when
         you use this website or contact us, and how we use it.
@@ -34,7 +35,7 @@ export default function PrivacyPolicyPage() {
         If you choose to continue on WhatsApp, your conversation is also subject to WhatsApp&apos;s own privacy policy.
       </p>
       <h2>How long we keep it</h2>
-      <p>[placeholder] We keep enquiry and booking records for as long as needed for our business and legal obligations.</p>
+      <p>We keep enquiry and booking records for as long as needed for our business and legal obligations.</p>
       <h2>Your choices</h2>
       <p>You can ask us to update or delete your details at any time by contacting us.</p>
     </PolicyPage>

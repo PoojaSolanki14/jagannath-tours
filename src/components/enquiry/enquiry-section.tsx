@@ -26,12 +26,11 @@ export async function EnquirySection({
 }) {
   const b = await getBusiness();
   return (
-    <section id={id} className="section scroll-mt-20 bg-chandan">
+    <section id={id} className="section scroll-mt-20 bg-mist">
       <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-14">
         <div>
-          <p className="eyebrow-dark mb-3">Enquire now</p>
-          <h2 className="text-[28px] leading-tight md:text-4xl">{title}</h2>
-          <div className="ornament mt-4" />
+          <p className="eyebrow-dark mb-3.5">Enquire now</p>
+          <h2 className="text-[32px] leading-[1.1] md:text-[44px]">{title}</h2>
           <p className="mt-5 text-muted">{text}</p>
 
           <div className="mt-8 space-y-3">
@@ -43,10 +42,10 @@ export async function EnquirySection({
             >
               <WhatsAppIcon className="h-5 w-5" /> Chat on WhatsApp
             </a>
-            <ul className="space-y-3 pt-4 text-sm text-muted">
+            <ul className="space-y-3 pt-4 text-base text-muted">
               <li>
-                <a href={telLink(b.phone)} className="inline-flex items-center gap-3 hover:text-kumkum">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-kumkum shadow-sm">
+                <a href={telLink(b.phone)} className="inline-flex items-center gap-3 hover:text-navy">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-navy">
                     <Phone className="h-4 w-4" aria-hidden="true" />
                   </span>
                   {b.phone}
@@ -54,24 +53,26 @@ export async function EnquirySection({
               </li>
               {b.phone2 && (
                 <li>
-                  <a href={telLink(b.phone2)} className="inline-flex items-center gap-3 hover:text-kumkum">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-kumkum shadow-sm">
+                  <a href={telLink(b.phone2)} className="inline-flex items-center gap-3 hover:text-navy">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-navy">
                       <Phone className="h-4 w-4" aria-hidden="true" />
                     </span>
                     {b.phone2}
                   </a>
                 </li>
               )}
-              <li>
-                <a href={`mailto:${b.email}`} className="inline-flex items-center gap-3 hover:text-kumkum">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-kumkum shadow-sm">
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  {b.email}
-                </a>
-              </li>
+              {b.email && (
+                <li>
+                  <a href={`mailto:${b.email}`} className="inline-flex items-center gap-3 hover:text-navy">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-navy">
+                      <Mail className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    {b.email}
+                  </a>
+                </li>
+              )}
               <li className="inline-flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-kumkum shadow-sm">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-navy">
                   <Clock className="h-4 w-4" aria-hidden="true" />
                 </span>
                 {b.hours}
@@ -80,7 +81,7 @@ export async function EnquirySection({
           </div>
         </div>
 
-        <div className="rounded-[12px] border border-line bg-white p-5 shadow-[var(--shadow-soft)] md:p-8">
+        <div className="rounded-md border border-line bg-white p-5 shadow-[var(--shadow-soft)] md:p-8">
           <EnquiryForm {...form} />
         </div>
       </div>

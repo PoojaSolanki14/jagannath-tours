@@ -18,7 +18,7 @@ export default async function PackagesPage() {
         title="Tours around Dwarka & Saurashtra"
         subtitle="Day-wise plans with transport arranged. Every package can be customised to your dates and group."
       />
-      <section className="section bg-chandan">
+      <section className="section">
         <div className="container-page">
           <PackageBrowser packages={await getPublishedPackages()} />
         </div>

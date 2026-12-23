@@ -15,10 +15,10 @@ const capacityBands = [
 
 function Empty({ onReset }: { onReset: () => void }) {
   return (
-    <div className="rounded-[12px] border border-dashed border-line bg-white px-6 py-14 text-center">
-      <p className="font-serif text-xl text-kumkum">Nothing matches these filters.</p>
+    <div className="rounded-md border border-line bg-white px-6 py-14 text-center">
+      <p className="text-xl font-semibold text-navy">Nothing matches these filters.</p>
       <p className="mt-2 text-sm text-muted">Try another option, or tell us what you need and we will help.</p>
-      <button type="button" onClick={onReset} className="mt-5 text-sm font-semibold text-kumkum underline decoration-haldi underline-offset-4">
+      <button type="button" onClick={onReset} className="mt-5 text-sm font-semibold text-navy underline decoration-brand underline-offset-4">
         Clear filters
       </button>
     </div>
@@ -27,10 +27,10 @@ function Empty({ onReset }: { onReset: () => void }) {
 
 function FilterBar({ children, count, label }: { children: React.ReactNode; count: number; label: string }) {
   return (
-    <div className="mb-8 rounded-[12px] border border-line bg-white p-4 shadow-[var(--shadow-soft)] md:p-5">
+    <div className="mb-8 rounded-md border border-line bg-white p-4 md:p-5">
       <div className="mb-3 flex items-center justify-between">
-        <p className="inline-flex items-center gap-2 text-sm font-semibold text-kumkum">
-          <SlidersHorizontal className="h-4 w-4 text-haldi-dark" aria-hidden="true" /> Filter {label}
+        <p className="inline-flex items-center gap-2 text-sm font-semibold text-navy">
+          <SlidersHorizontal className="h-4 w-4 text-navy" aria-hidden="true" /> Filter {label}
         </p>
         <p className="text-sm text-muted" aria-live="polite">
           {count} {count === 1 ? "result" : "results"}
@@ -89,7 +89,7 @@ export function VehicleBrowser({ vehicles }: { vehicles: Vehicle[] }) {
         <button
           type="button"
           onClick={reset}
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-[6px] border border-line text-sm font-medium text-muted transition hover:border-kumkum hover:text-kumkum"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-md border border-line text-sm font-medium text-muted transition hover:border-navy hover:text-navy"
         >
           <X className="h-4 w-4" aria-hidden="true" /> Reset
         </button>
@@ -153,7 +153,7 @@ export function PackageBrowser({ packages }: { packages: TourPackage[] }) {
         <button
           type="button"
           onClick={reset}
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-[6px] border border-line text-sm font-medium text-muted transition hover:border-kumkum hover:text-kumkum"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-md border border-line text-sm font-medium text-muted transition hover:border-navy hover:text-navy"
         >
           <X className="h-4 w-4" aria-hidden="true" /> Reset
         </button>

@@ -7,6 +7,7 @@ import { priceText, whatsappUrl } from "@/lib/utils";
 import { buttonClass, ButtonLink } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { JsonLd, PhotoFrame, PriceLabel, SectionHeading } from "@/components/ui/primitives";
+import { vehicleArt } from "@/data/art";
 import { VehicleCard } from "@/components/cards";
 import { getBusiness } from "@/services/settings";
 import { EnquirySection } from "@/components/enquiry/enquiry-section";
@@ -36,15 +37,15 @@ export default async function VehiclePage({ params }: PageProps<"/vehicles/[slug
     ["Category", vehicle.category],
     ["Seating", `${vehicle.seats} passengers`],
     ["Air conditioning", vehicle.ac ? "AC" : "Non-AC"],
-    ["Luggage", vehicle.luggage],
+    ...(vehicle.luggage ? ([["Luggage", vehicle.luggage]] as [string, string][]) : []),
     ["Price", priceText(vehicle.price)],
   ];
 
   return (
     <>
-      <section className="border-b border-line bg-chandan">
+      <section className="border-b border-line bg-mist">
         <div className="container-page py-4">
-          <Link href="/vehicles" className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-kumkum">
+          <Link href="/vehicles" className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-navy">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All vehicles
           </Link>
         </div>
@@ -54,11 +55,11 @@ export default async function VehiclePage({ params }: PageProps<"/vehicles/[slug
         <div className="container-page grid gap-10 lg:grid-cols-[1.3fr_1fr]">
           {/* gallery */}
           <div>
-            <PhotoFrame src={main?.src} alt={main?.alt ?? vehicle.name} label={vehicle.name} priority className="rounded-[12px]" sizes="(min-width:1024px) 680px, 100vw" />
+            <PhotoFrame src={main?.src} alt={main?.alt ?? vehicle.name} art={vehicleArt(vehicle)} priority className="rounded-md" sizes="(min-width:1024px) 680px, 100vw" />
             {rest.length > 0 && (
               <div className="mt-3 grid grid-cols-4 gap-3">
                 {rest.slice(0, 4).map((img) => (
-                  <PhotoFrame key={img.src} src={img.src} alt={img.alt} className="rounded-[8px]" sizes="160px" />
+                  <PhotoFrame key={img.src} src={img.src} alt={img.alt} className="rounded-md" sizes="160px" />
                 ))}
               </div>
             )}
@@ -68,9 +69,8 @@ export default async function VehiclePage({ params }: PageProps<"/vehicles/[slug
           <div>
             <p className="badge">{vehicle.category}</p>
             <h1 className="mt-2 text-[34px] leading-tight md:text-5xl">{vehicle.name}</h1>
-            <div className="ornament mt-4" />
             <p className="mt-5 text-muted">{vehicle.description}</p>
-            <div className="mt-6 rounded-[12px] border border-line p-5">
+            <div className="mt-6 rounded-md border border-line p-5">
               <PriceLabel price={vehicle.price} className="text-xl" />
               <p className="mt-1 text-xs text-muted">Final fare depends on route, dates and duration.</p>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -93,14 +93,14 @@ export default async function VehiclePage({ params }: PageProps<"/vehicles/[slug
         <div className="container-page mt-14 grid gap-10 lg:grid-cols-2">
           <div>
             <h2 className="text-2xl">Specifications</h2>
-            <table className="mt-5 w-full overflow-hidden rounded-[12px] border border-line text-sm">
+            <table className="mt-5 w-full overflow-hidden rounded-md border border-line text-sm">
               <tbody>
                 {specs.map(([k, v], i) => (
-                  <tr key={k} className={i % 2 ? "bg-white" : "bg-chandan"}>
+                  <tr key={k} className={i % 2 ? "bg-white" : "bg-mist"}>
                     <th scope="row" className="w-2/5 px-4 py-3 text-left font-medium text-muted">
                       {k}
                     </th>
-                    <td className="px-4 py-3 font-medium text-kumkum">{v}</td>
+                    <td className="px-4 py-3 font-medium text-navy">{v}</td>
                   </tr>
                 ))}
               </tbody>
@@ -110,7 +110,7 @@ export default async function VehiclePage({ params }: PageProps<"/vehicles/[slug
             <h2 className="text-2xl">Facilities</h2>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {vehicle.facilities.map((f) => (
-                <li key={f} className="flex items-center gap-3 rounded-[8px] border border-line px-4 py-3 text-sm">
+                <li key={f} className="flex items-center gap-3 rounded-md border border-line px-4 py-3 text-sm">
                   <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" /> {f}
                 </li>
               ))}

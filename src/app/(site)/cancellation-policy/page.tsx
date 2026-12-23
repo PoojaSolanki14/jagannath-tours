@@ -8,9 +8,10 @@ export const metadata = pageMetadata({
   path: "/cancellation-policy",
 });
 
+/* TODO(content): write the real refund rules, e.g. how much is refunded and how many days before travel. */
 export default function CancellationPage() {
   return (
-    <PolicyPage title="Cancellation Policy" updated="[placeholder] date" pageKey="policy.cancellation">
+    <PolicyPage title="Cancellation Policy" pageKey="policy.cancellation">
       <p>We understand plans change. This page explains how cancellations and refunds work.</p>
       <h2>How to cancel</h2>
       <p>
@@ -19,8 +20,7 @@ export default function CancellationPage() {
       </p>
       <h2>Refunds</h2>
       <p>
-        <span className="todo">TODO(content)</span> Add your real cancellation and refund rules — for example, how much of the
-        advance is refunded depending on how many days before the journey the booking is cancelled.
+        Refund terms depend on your booking. Please ask us for the terms that apply to you before you pay an advance.
       </p>
       <h2>Changes to bookings</h2>
       <p>We will try to accommodate date or vehicle changes, subject to availability. Any change in fare will be confirmed before it applies.</p>

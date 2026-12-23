@@ -6,6 +6,7 @@ import * as misc from "@/data/misc";
 import { services } from "@/data/services";
 import { aboutPhoto, destinationPhoto, galleryPhotos, packagePhoto, vehiclePhotos } from "@/data/photos";
 import type { PageContent, PageKey } from "@/lib/page-blocks";
+import { publish } from "@/lib/publish";
 
 /**
  * Public website content. Everything comes from the files in src/data/*.ts —
@@ -15,7 +16,7 @@ import type { PageContent, PageKey } from "@/lib/page-blocks";
 /* ---------------- vehicles ---------------- */
 export async function getPublishedVehicles(): Promise<Vehicle[]> {
   // photos typed into src/data/vehicles.ts come first, then any uploaded to public/images/vehicles/<slug>/
-  return files.publishedVehicles().map((v) => ({ ...v, images: [...v.images, ...vehiclePhotos(v.slug, v.name)] }));
+  return publish(files.publishedVehicles()).map((v) => ({ ...v, images: [...v.images, ...vehiclePhotos(v.slug, v.name)] }));
 }
 
 export async function getVehicleBySlug(slug: string) {
@@ -29,7 +30,7 @@ export async function getVehiclesBySlugs(slugs: string[]) {
 
 /* ---------------- packages ---------------- */
 export async function getPublishedPackages(): Promise<TourPackage[]> {
-  return pkgFiles.publishedPackages().map((p) => ({ ...p, image: p.image ?? packagePhoto(p.slug, p.name) }));
+  return publish(pkgFiles.publishedPackages()).map((p) => ({ ...p, image: p.image ?? packagePhoto(p.slug, p.name) }));
 }
 
 export async function getPackageBySlug(slug: string) {
@@ -72,7 +73,7 @@ export async function getTestimonials(): Promise<Testimonial[]> {
 /* ---------------- FAQs ---------------- */
 /** FAQs grouped by "general" or a service slug. */
 export async function getFaqGroups(): Promise<Record<string, Faq[]>> {
-  return { general: misc.generalFaqs, ...Object.fromEntries(services.map((s) => [s.slug, s.faqs])) };
+  return { general: publish(misc.generalFaqs), ...Object.fromEntries(services.map((s) => [s.slug, s.faqs])) };
 }
 
 /* ---------------- page text ---------------- */

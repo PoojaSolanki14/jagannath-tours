@@ -10,7 +10,7 @@ export function StickyWhatsApp({ whatsapp }: { whatsapp: string }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="ping-ring no-print fixed right-4 bottom-4 z-40 isolate flex h-14 w-14 items-center justify-center rounded-full bg-[#1fa855] text-white shadow-[0_8px_24px_-6px_rgba(31,168,85,0.6)] transition hover:scale-105 md:right-6 md:bottom-6"
+      className="no-print fixed right-4 bottom-4 z-40 isolate flex h-14 w-14 items-center justify-center rounded-full bg-[#178044] text-white shadow-[0_8px_20px_-6px_rgba(14,33,66,0.5)] transition hover:scale-105 md:right-6 md:bottom-6"
     >
       <WhatsAppIcon className="h-7 w-7" />
     </a>

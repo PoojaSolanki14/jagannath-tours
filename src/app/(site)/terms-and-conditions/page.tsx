@@ -8,9 +8,10 @@ export const metadata = pageMetadata({
   path: "/terms-and-conditions",
 });
 
+/* TODO(content): describe advance payment, balance payment and accepted payment methods. */
 export default function TermsPage() {
   return (
-    <PolicyPage title="Terms & Conditions" updated="[placeholder] date" pageKey="policy.terms">
+    <PolicyPage title="Terms & Conditions" pageKey="policy.terms">
       <p>By sending an enquiry or making a booking with {site.name}, you agree to the following terms.</p>
       <h2>Enquiries and quotations</h2>
       <ul>
@@ -19,7 +20,7 @@ export default function TermsPage() {
         <li>Prices shown on the website as &quot;Request a Quote&quot; are confirmed only in a written quotation.</li>
       </ul>
       <h2>Payments</h2>
-      <p>[placeholder] Describe advance payment, balance payment and accepted payment methods.</p>
+      <p>Please ask us about advance payment and accepted payment methods when you confirm your booking.</p>
       <h2>Charges not included</h2>
       <p>Unless your quotation says otherwise, tolls, parking, state permits and entry tickets are charged as applicable.</p>
       <h2>Travel</h2>

@@ -41,7 +41,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <ButtonLink href="#enquire" size="lg">
             Get a Quote
           </ButtonLink>
-          <ButtonLink href={service.slug === "tour-packages" ? "/packages" : "/vehicles"} size="lg" variant="outline-haldi">
+          <ButtonLink href={service.slug === "tour-packages" ? "/packages" : "/vehicles"} size="lg" variant="outline-gold">
             {service.slug === "tour-packages" ? "Browse Packages" : "View Vehicles"}
           </ButtonLink>
         </div>
@@ -61,7 +61,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <ul className="grid gap-4 sm:grid-cols-2">
             {service.benefits.map((b) => (
               <li key={b.title} className="card p-5">
-                <span className="flex h-11 w-11 items-center justify-center rounded-[10px] bg-haldi-soft text-haldi-text">
+                <span className="flex h-11 w-11 items-center justify-center rounded-md bg-mist text-brand">
                   <Icon name={b.icon} className="h-5 w-5" />
                 </span>
                 <h3 className="mt-4 text-lg">{b.title}</h3>
@@ -72,14 +72,14 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </section>
 
-      {/* how it works (kumkum) */}
-      <section className="section bg-kumkum-pattern">
+      {/* how it works (navy) */}
+      <section className="section bg-navy">
         <div className="container-page">
           <SectionHeading eyebrow="How it works" title="Four simple steps" light align="center" />
           <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {service.steps.map((step, i) => (
               <li key={step.title} className="relative text-center">
-                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-2 border-haldi font-serif text-xl font-bold text-haldi">
+                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-2 border-gold text-xl font-bold text-gold">
                   {i + 1}
                 </span>
                 <h3 className="mt-4 text-lg text-white">{step.title}</h3>
@@ -91,7 +91,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       </section>
 
       {/* vehicles or packages */}
-      <section className="section bg-chandan">
+      <section className="section bg-mist">
         <div className="container-page">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <SectionHeading
@@ -99,7 +99,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               title={showVehicles ? "Vehicles for this service" : "Popular tour packages"}
               className="mb-0"
             />
-            <ButtonLink href={showVehicles ? "/vehicles" : "/packages"} variant="outline-kumkum" className="self-start">
+            <ButtonLink href={showVehicles ? "/vehicles" : "/packages"} variant="outline-navy" className="self-start">
               See all <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
           </div>
@@ -114,10 +114,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       {/* pricing + FAQs */}
       <section className="section">
         <div className="container-read">
-          <div className="flex gap-4 rounded-[12px] border border-haldi/40 bg-haldi-soft p-5 md:p-6">
-            <Info className="mt-0.5 h-5 w-5 shrink-0 text-haldi-text" aria-hidden="true" />
+          <div className="flex gap-4 rounded-md border border-line bg-mist p-5 md:p-6">
+            <Info className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
             <div>
-              <h2 className="font-sans text-base font-semibold text-kumkum">About pricing</h2>
+              <h2 className="font-sans text-base font-semibold text-navy">About pricing</h2>
               <p className="mt-1 text-sm text-ink/80">{service.pricingNote}</p>
             </div>
           </div>
@@ -128,7 +128,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             </div>
           )}
           <p className="mt-8 text-sm text-muted">
-            Looking for something else? See <Link href="/services" className="font-semibold text-kumkum underline decoration-haldi underline-offset-4">all services</Link>.
+            Looking for something else? See <Link href="/services" className="font-semibold text-navy underline decoration-brand underline-offset-4">all services</Link>.
           </p>
         </div>
       </section>

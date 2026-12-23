@@ -1,10 +1,11 @@
 import type { Service, ServiceSlug } from "@/types/content";
+import { publish } from "@/lib/publish";
 
 /**
  * The five services. Copy is written to be generally true for any Dwarka-based
  * operator — TODO(content): review and adjust to match how the business really works.
  */
-export const services: Service[] = [
+export const services: Service[] = publish<Service[]>([
   {
     slug: "tempo-traveller",
     name: "Tempo Traveller Hire",
@@ -203,7 +204,7 @@ export const services: Service[] = [
     seoDescription:
       "Corporate transport in Dwarka — employee travel, guest pickups and event transport with a dedicated point of contact.",
   },
-];
+]);
 
 export function getService(slug: string) {
   return services.find((s) => s.slug === slug);

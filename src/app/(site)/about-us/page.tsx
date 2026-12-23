@@ -5,6 +5,7 @@ import { site } from "@/config/site";
 import { PageBanner, PhotoFrame, SectionHeading } from "@/components/ui/primitives";
 import { EnquirySection } from "@/components/enquiry/enquiry-section";
 import { paragraphs } from "@/components/rich-text";
+import { heroArt } from "@/data/art";
 import { getAboutPhoto, getPageContent } from "@/services/content";
 
 export async function generateMetadata() {
@@ -43,19 +44,15 @@ export default async function AboutPage() {
                 travel comfortably — whether it is a temple circuit around Dwarka, an airport transfer or a long outstation
                 journey.
               </p>
-              <p>
-                <span className="todo">TODO(content)</span> Add the business story here in the owner&apos;s own words: how it
-                started, who runs it and what makes the service different.
-              </p>
                 </>
               )}
             </div>
           </div>
-          <PhotoFrame src={getAboutPhoto()?.src} alt={getAboutPhoto()?.alt ?? "Our team and vehicles"} label="Team & fleet photo" className="aspect-[4/3] rounded-[12px]" />
+          <PhotoFrame src={getAboutPhoto()?.src} art={heroArt} alt={getAboutPhoto()?.alt ?? "Tempo Traveller at Dwarka"} className={`rounded-md ${getAboutPhoto() ? "aspect-[4/3]" : "aspect-[20/9]"}`} sizes="(min-width: 1024px) 620px, 100vw" />
         </div>
       </section>
 
-      <section className="section bg-chandan">
+      <section className="section bg-mist">
         <div className="container-page grid gap-6 md:grid-cols-3">
           {[
             {
@@ -75,17 +72,12 @@ export default async function AboutPage() {
             },
           ].map(({ icon: I, title, text }) => (
             <div key={title} className="card p-7">
-              <I className="h-8 w-8 text-haldi-dark" aria-hidden="true" />
+              <I className="h-8 w-8 text-navy" aria-hidden="true" />
               <h2 className="mt-4 text-2xl">{title}</h2>
               <p className="mt-2 text-muted">{text}</p>
             </div>
           ))}
         </div>
-        {!(c.mission && c.vision && c.commitment) && (
-          <p className="container-page mt-6 text-xs text-muted">
-            <span className="todo">TODO(content)</span> Review mission, vision and commitment wording (Admin → Pages &amp; Content).
-          </p>
-        )}
       </section>
 
       <section className="section">
@@ -93,8 +85,8 @@ export default async function AboutPage() {
           <SectionHeading eyebrow="Where we serve" title="Dwarka and beyond" text="We are based in Dwarka and travel across Gujarat." />
           <ul className="flex flex-wrap gap-3">
             {destinations.map((d) => (
-              <li key={d.name} className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-kumkum">
-                <MapPin className="h-4 w-4 text-haldi-dark" aria-hidden="true" /> {d.name}
+              <li key={d.name} className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-navy">
+                <MapPin className="h-4 w-4 text-navy" aria-hidden="true" /> {d.name}
               </li>
             ))}
           </ul>

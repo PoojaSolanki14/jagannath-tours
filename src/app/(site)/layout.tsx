@@ -1,3 +1,5 @@
+import { MapPin } from "lucide-react";
+import { telLink } from "@/lib/utils";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { StickyWhatsApp } from "@/components/layout/sticky-whatsapp";
@@ -9,16 +11,16 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const b = await getBusiness();
   return (
     <>
-      <div className="bg-kumkum-dark text-[13px] text-white/80">
-        <div className="container-page flex h-9 items-center justify-between gap-4">
-          <p>
-            <span lang="gu" className="font-semibold text-haldi">
-              ॥ જય દ્વારકાધીશ ॥
-            </span>
-            <span className="ml-2 hidden sm:inline">Jai Dwarkadhish — welcome to the land of Shri Krishna</span>
+      <div className="bg-navy text-sm text-white/90">
+        <div className="mx-auto flex h-9 w-full max-w-[1400px] items-center justify-between gap-4 px-5 md:px-8">
+          <p className="flex items-center gap-2">
+            <MapPin className="h-4 w-4" aria-hidden="true" /> Dwarka, Gujarat
           </p>
-          <p className="hidden md:block">
-            <span className="font-semibold text-haldi">24x7</span> support · {b.phone}
+          <p>
+            <span className="hidden sm:inline">24x7 support: </span>
+            <a href={telLink(b.phone)} className="font-semibold text-white hover:underline">
+              {b.phone}
+            </a>
           </p>
         </div>
       </div>

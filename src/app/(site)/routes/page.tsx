@@ -14,7 +14,7 @@ export default async function RoutesPage() {
   return (
     <>
       <PageBanner eyebrow="Routes" title="Popular routes from Dwarka" subtitle="One-way, round-trip and multi-city journeys. Choose a route to see vehicle options and request a quote." />
-      <section className="section bg-chandan">
+      <section className="section">
         <div className="container-page grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {(await getPublishedRoutes()).map((r) => (
             <RouteCard key={r.slug} route={r} />

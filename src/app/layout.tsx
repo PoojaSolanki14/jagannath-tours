@@ -1,13 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Eczar, Kalam, Mukta_Vaani, Yatra_One } from "next/font/google";
+import { Barlow, Mukta_Vaani } from "next/font/google";
 import { site } from "@/config/site";
 import "./globals.css";
 
-/* Fonts by Indian type designers: Mukta Vaani (Gujarati + Latin), Eczar, Yatra One; Kalam for handwritten notes. */
-const mukta = Mukta_Vaani({ variable: "--font-mukta", subsets: ["latin", "gujarati"], weight: ["400", "500", "600", "700"], display: "swap" });
-const eczar = Eczar({ variable: "--font-eczar", subsets: ["latin"], display: "swap" });
-const yatra = Yatra_One({ variable: "--font-yatra", subsets: ["latin"], weight: "400", display: "swap" });
-const kalam = Kalam({ variable: "--font-kalam", subsets: ["latin"], weight: ["400", "700"], display: "swap" });
+/* Barlow for English; Mukta Vaani covers the Gujarati text. */
+const barlow = Barlow({ variable: "--font-barlow", subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap" });
+const mukta = Mukta_Vaani({ variable: "--font-mukta", subsets: ["gujarati"], weight: ["400", "600"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -26,14 +24,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#7A1F1F",
+  themeColor: "#17315B",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${mukta.variable} ${eczar.variable} ${yatra.variable} ${kalam.variable}`}>
+    <html lang="en-IN" className={`${barlow.variable} ${mukta.variable}`}>
       <body className="flex min-h-screen flex-col">{children}</body>
     </html>
   );

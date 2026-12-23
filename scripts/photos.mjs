@@ -9,6 +9,7 @@
  *   public/images/destinations/<place>.jpg     homepage postcards
  *   public/images/gallery/<fleet|destinations|team|trips>/   gallery page
  *   public/images/about/                       About Us photo
+ *   public/images/hero/                        big photo at the top of the homepage
  */
 import { readdirSync, statSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
@@ -49,7 +50,8 @@ const result = {
   destinations: Object.fromEntries(files(join(ROOT, "destinations")).map((f) => [f.replace(IMG, "").toLowerCase(), url("destinations", f)])),
   gallery,
   about: files(join(ROOT, "about")).map((f) => ({ src: url("about", f), alt: altFrom(f) }))[0] ?? null,
+  hero: files(join(ROOT, "hero")).map((f) => url("hero", f))[0] ?? null,
 };
 writeFileSync(OUT, JSON.stringify(result, null, 2) + "\n");
-const n = Object.values(result.vehicles).flat().length + Object.values(result.packages).flat().length + Object.keys(result.destinations).length + gallery.length + (result.about ? 1 : 0);
+const n = Object.values(result.vehicles).flat().length + Object.values(result.packages).flat().length + Object.keys(result.destinations).length + gallery.length + (result.about ? 1 : 0) + (result.hero ? 1 : 0);
 console.log(`[photos] ${n} photo(s) found in public/images`);

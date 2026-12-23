@@ -25,11 +25,14 @@ All photos live inside the folder **`public / images`**. Click `public`, then `i
 |---|---|---|
 | A **vehicle** (card + vehicle page) | `vehicles` → the vehicle's folder | You can add several photos. The **first one (by name) is the main photo**. |
 | A **tour package** | `packages` → the package's folder | One photo is enough. |
-| The **homepage postcards** (places) | `destinations` | Name each file exactly as in the list below. |
+| The **big photo at the top of the homepage** | `hero` | One wide photo, at least 1600 pixels wide, with the vehicle on the **right** side (the heading sits on the left). |
+| The **homepage places** | `destinations` | Name each file exactly as in the list below. |
 | The **Gallery** page | `gallery` → `fleet`, `destinations`, `team` or `trips` | Add as many as you like. |
 | The **About Us** page | `about` | One photo of your team, office or vehicles. |
 | The **logo** | `images` (top level) | File must be named `logo.png` |
-| The **homepage banner** | `images` (top level) | File must be named `banner.jpg` |
+| The **welcome banner** (homepage, About section) | `images` (top level) | File must be named `banner.jpg`. A photo in `about` takes its place. |
+
+Until you upload a photo, the website shows a drawing in its place. Your photo replaces the drawing automatically.
 
 ### Vehicle folders
 | Folder name | Vehicle |
@@ -48,7 +51,7 @@ All photos live inside the folder **`public / images`**. Click `public`, then `i
 | `dwarka-shivrajpur-2-days` | Dwarka & Shivrajpur Beach — 2 Days |
 | `saurashtra-pilgrimage-5-days` | Saurashtra Pilgrimage — 5 Days |
 
-### Homepage postcard names (folder `destinations`)
+### Homepage place names (folder `destinations`)
 Rename your photo to **exactly** one of these before uploading:
 
 `dwarkadhish-temple.jpg` · `bet-dwarka.jpg` · `nageshwar-jyotirlinga.jpg` · `shivrajpur-beach.jpg` · `somnath.jpg` · `porbandar.jpg`
@@ -112,7 +115,7 @@ For vehicles, the photo starting with **01** becomes the main photo on the card.
 |---|---|
 | Just uploaded | Wait 3–5 minutes and refresh the page (on a phone, pull down to refresh). |
 | Still not showing | Check you used the right folder. Folder names must match the tables above exactly. |
-| Homepage postcard not showing | Check the file name is exactly as listed (lowercase, with `-`). |
+| Homepage place photo not showing | Check the file name is exactly as listed (lowercase, with `-`). |
 | Photo looks sideways | Rotate it on your phone, save it, and upload it again with the same name. |
 | Error on the website | On Netlify, open **Deploys**. A red "Failed" means something went wrong. Send a screenshot to your developer. |
 

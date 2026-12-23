@@ -20,9 +20,12 @@ Tagline: *Your Journey, Our Responsibility*.
 | Tour packages | `src/data/packages.ts` |
 | Routes | `src/data/routes.ts` |
 | Services | `src/data/services.ts` |
-| Gallery, reviews, FAQs, destinations (also the LED "Next stop" board) | `src/data/misc.ts` |
+| Gallery, reviews, FAQs, destinations | `src/data/misc.ts` |
 | Places in the "Build your own yatra" planner | `STOPS` in `src/components/yatra-planner.tsx` |
-| Colours, fonts, patterns and animations | `src/app/globals.css` |
+| Colours and fonts | `src/app/globals.css` |
+| Drawings shown until photos are uploaded | `public/images/art/` and `src/data/art.ts` |
+
+Text marked `TODO(content):` or `[placeholder]` in these files is hidden from visitors until you replace it.
 
 The WhatsApp number must be digits only with the country code, e.g. `919876543210`.
 

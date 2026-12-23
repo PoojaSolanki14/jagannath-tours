@@ -183,7 +183,7 @@ export function EnquiryForm({
               ].map(([v, l]) => (
                 <label
                   key={v}
-                  className="flex h-11 cursor-pointer items-center justify-center rounded-[6px] border border-slate-300 text-sm font-medium text-ink transition has-[:checked]:border-kumkum has-[:checked]:bg-kumkum has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-haldi"
+                  className="flex h-11 cursor-pointer items-center justify-center rounded-md border border-line text-sm font-medium text-ink transition has-[:checked]:border-navy has-[:checked]:bg-navy has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold"
                 >
                   <input type="radio" value={v} className="sr-only" {...register("tripType")} />
                   {l}
@@ -280,7 +280,7 @@ export function EnquiryForm({
         <WhatsAppIcon className="h-5 w-5" />
         {submitLabel}
       </Button>
-      <p className="mt-3 text-center text-xs text-muted">
+      <p className="mt-3 text-center text-sm text-muted">
         WhatsApp opens with your details filled in — just press send.
       </p>
     </form>

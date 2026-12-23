@@ -27,7 +27,7 @@ export default async function FaqPage() {
               <a
                 key={g.title}
                 href={`#${g.title.toLowerCase().replace(/\s+/g, "-")}`}
-                className="rounded-full border border-line px-4 py-2 text-sm font-medium text-kumkum transition hover:border-haldi hover:bg-haldi-soft"
+                className="rounded-full border border-line px-4 py-2 text-sm font-medium text-navy transition hover:border-navy hover:bg-mist"
               >
                 {g.title}
               </a>

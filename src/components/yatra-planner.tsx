@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarDays, Minus, Plus, RotateCcw, Users, X } from "lucide-react";
+import { Bus, CalendarDays, Minus, Plus, RotateCcw, Users, X } from "lucide-react";
 import { site } from "@/config/site";
 import { cn, whatsappUrl } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/ui/icons";
-import { TempoIcon } from "@/components/ui/motifs";
 import { buttonClass } from "@/components/ui/button";
 
 /** Stops a visitor can add to their own yatra. TODO(content): keep only places you actually cover. */
@@ -34,8 +33,8 @@ function Stepper({ label, icon, value, min, max, onChange, unit }: {
   onChange: (v: number) => void;
 }) {
   return (
-    <div className="rounded-[10px] border border-dashed border-line bg-paper p-3">
-      <p className="flex items-center gap-1.5 text-[13px] font-medium text-muted">
+    <div className="rounded-md border border-line bg-white p-3">
+      <p className="flex items-center gap-1.5 text-sm font-medium text-muted">
         {icon} {label}
       </p>
       <div className="mt-2 flex items-center justify-between gap-2">
@@ -44,11 +43,11 @@ function Stepper({ label, icon, value, min, max, onChange, unit }: {
           onClick={() => onChange(Math.max(min, value - 1))}
           disabled={value <= min}
           aria-label={`Fewer ${unit}`}
-          className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-kumkum text-kumkum transition hover:bg-kumkum hover:text-white disabled:opacity-30"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-navy text-navy transition hover:bg-navy hover:text-white disabled:opacity-30"
         >
           <Minus className="h-4 w-4" />
         </button>
-        <output aria-live="polite" className="min-w-12 text-center font-display text-3xl leading-none text-kumkum">
+        <output aria-live="polite" className="min-w-12 text-center text-2xl leading-none font-semibold text-navy">
           {value}
         </output>
         <button
@@ -56,7 +55,7 @@ function Stepper({ label, icon, value, min, max, onChange, unit }: {
           onClick={() => onChange(Math.min(max, value + 1))}
           disabled={value >= max}
           aria-label={`More ${unit}`}
-          className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-kumkum bg-kumkum text-white transition hover:bg-kumkum-light disabled:opacity-30"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-navy bg-navy text-white transition hover:bg-navy-light disabled:opacity-30"
         >
           <Plus className="h-4 w-4" />
         </button>
@@ -95,11 +94,10 @@ export function YatraPlanner({ vehicles, whatsapp }: { vehicles: VehicleOption[]
   ].join("\n");
 
   return (
-    <div className="grid overflow-hidden rounded-[18px] border border-line bg-white shadow-[var(--shadow-lift)] lg:grid-cols-[1.25fr_1fr]">
+    <div className="grid overflow-hidden rounded-md border border-line bg-white lg:grid-cols-[1.25fr_1fr]">
       {/* ---- choose ---- */}
       <div className="p-5 sm:p-7 md:p-9">
-        <p className="eyebrow-dark">Step 1</p>
-        <h3 className="mt-1 text-2xl">Tap the places you want to visit</h3>
+        <h3 className="text-2xl">1. Tap the places you want to visit</h3>
         <p className="mt-1 text-sm text-muted">Tap them in order — that becomes your route.</p>
         <ul className="mt-5 flex flex-wrap gap-2">
           {STOPS.map((s) => {
@@ -112,21 +110,21 @@ export function YatraPlanner({ vehicles, whatsapp }: { vehicles: VehicleOption[]
                   aria-pressed={on}
                   onClick={() => toggle(s.name)}
                   className={cn(
-                    "group flex items-center gap-2 rounded-full border-2 py-1.5 pr-3.5 pl-1.5 text-left text-sm transition active:scale-95",
-                    on ? "border-kumkum bg-kumkum text-white" : "border-line bg-paper text-ink hover:border-haldi",
+                    "group flex items-center gap-2 rounded-md border py-2 pr-3.5 pl-1.5 text-left text-sm transition active:scale-95",
+                    on ? "border-navy bg-navy text-white" : "border-line bg-white text-ink hover:border-navy",
                   )}
                 >
                   <span
                     className={cn(
                       "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold transition",
-                      on ? "bg-haldi text-kumkum-dark" : "bg-chandan text-muted group-hover:bg-haldi-soft",
+                      on ? "bg-gold text-navy-dark" : "bg-mist text-muted group-hover:bg-mist",
                     )}
                   >
                     {on ? idx + 1 : "+"}
                   </span>
                   <span className="leading-tight">
                     {s.name}
-                    <span className={cn("block text-[11px]", on ? "text-white/70" : "text-muted")}>{s.note}</span>
+                    <span className={cn("block text-[13px]", on ? "text-white/70" : "text-muted")}>{s.note}</span>
                   </span>
                 </button>
               </li>
@@ -134,13 +132,12 @@ export function YatraPlanner({ vehicles, whatsapp }: { vehicles: VehicleOption[]
           })}
         </ul>
 
-        <p className="eyebrow-dark mt-8">Step 2</p>
-        <h3 className="mt-1 text-2xl">Who is coming, and for how long?</h3>
+        <h3 className="mt-9 text-2xl">2. Who is coming, and for how long?</h3>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
           <Stepper label="Yatris" unit="people" icon={<Users className="h-4 w-4" />} value={people} min={1} max={60} onChange={setPeople} />
           <Stepper label="Days" unit="days" icon={<CalendarDays className="h-4 w-4" />} value={days} min={1} max={15} onChange={setDays} />
-          <label className="col-span-2 rounded-[10px] border border-dashed border-line bg-paper p-3 sm:col-span-1">
-            <span className="flex items-center gap-1.5 text-[13px] font-medium text-muted">
+          <label className="col-span-2 rounded-md border border-line bg-white p-3 sm:col-span-1">
+            <span className="flex items-center gap-1.5 text-sm font-medium text-muted">
               <CalendarDays className="h-4 w-4" /> Start date
             </span>
             <input
@@ -151,18 +148,17 @@ export function YatraPlanner({ vehicles, whatsapp }: { vehicles: VehicleOption[]
                 const d = new Date();
                 e.currentTarget.min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
               }}
-              className="mt-2 h-9 w-full rounded-[6px] border border-[#dcc6a4] bg-white px-2 text-sm text-ink focus:border-kumkum focus:outline-none"
+              className="mt-2 h-9 w-full rounded-md border border-line bg-white px-2 text-sm text-ink focus:border-navy focus:outline-none"
             />
           </label>
         </div>
       </div>
 
       {/* ---- live route ---- */}
-      <div className="bg-kumkum-pattern relative flex flex-col p-5 text-white sm:p-7 md:p-9">
+      <div className="bg-navy relative flex flex-col p-5 text-white sm:p-7 md:p-9">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="eyebrow">Your yatra</p>
-            <p className="mt-1 font-display text-2xl leading-tight">
+            <p className="text-2xl leading-tight font-semibold">
               {stops.length || "No"} stop{stops.length === 1 ? "" : "s"} · {days} day{days === 1 ? "" : "s"}
             </p>
           </div>
@@ -178,16 +174,16 @@ export function YatraPlanner({ vehicles, whatsapp }: { vehicles: VehicleOption[]
         </div>
 
         <ol className="relative mt-6 flex-1 space-y-3 pl-8">
-          <span className="absolute top-3 bottom-3 left-[11px] border-l-2 border-dashed border-haldi/60" aria-hidden="true" />
+          <span className="absolute top-3 bottom-3 left-[11px] border-l-2 border-gold/60" aria-hidden="true" />
           <li className="relative">
-            <span className="absolute top-1/2 -left-8 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-haldi text-[10px] font-bold text-kumkum-dark">
-              ★
+            <span className="absolute top-1/2 -left-8 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-navy-dark">
+              
             </span>
             <span className="text-sm text-white/70">Pickup ·</span> <span className="font-semibold">Dwarka</span>
           </li>
           {stops.map((s, i) => (
-            <li key={s} className="pop-in relative flex items-center justify-between gap-2 rounded-[8px] bg-white/10 px-3 py-2">
-              <span className="absolute top-1/2 -left-8 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full border-2 border-haldi bg-kumkum-dark text-xs font-bold text-haldi">
+            <li key={s} className="pop-in relative flex items-center justify-between gap-2 rounded-md bg-white/10 px-3 py-2">
+              <span className="absolute top-1/2 -left-8 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full border-2 border-gold bg-navy-dark text-xs font-bold text-gold">
                 {i + 1}
               </span>
               <span className="font-medium">{s}</span>
@@ -196,22 +192,22 @@ export function YatraPlanner({ vehicles, whatsapp }: { vehicles: VehicleOption[]
               </button>
             </li>
           ))}
-          {stops.length === 0 && <li className="font-hand text-lg text-white/70">Tap a place on the left to add it…</li>}
+          {stops.length === 0 && <li className="text-lg text-white/70">Tap a place on the left to add it…</li>}
           <li className="relative">
-            <span className="absolute top-1/2 -left-8 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-haldi text-[10px] font-bold text-kumkum-dark">
-              ★
+            <span className="absolute top-1/2 -left-8 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-navy-dark">
+              
             </span>
             <span className="text-sm text-white/70">Drop ·</span> <span className="font-semibold">Back to Dwarka</span>
           </li>
         </ol>
 
-        <div className="mt-6 flex items-center gap-3 rounded-[10px] border border-haldi/40 bg-kumkum-dark/50 p-3">
-          <span className="flex h-11 w-14 shrink-0 items-center justify-center rounded-[8px] bg-haldi-soft">
-            <TempoIcon />
+        <div className="mt-6 flex items-center gap-3 rounded-md border border-gold/40 bg-navy-dark/50 p-3">
+          <span className="flex h-11 w-14 shrink-0 items-center justify-center rounded-md bg-mist">
+            <Bus className="h-6 w-6 text-navy" aria-hidden="true" />
           </span>
           <p className="text-sm leading-snug">
             <span className="block text-white/65">Suggested for {people} yatri{people === 1 ? "" : "s"}</span>
-            <span className="font-semibold text-haldi">{suggestion}</span>
+            <span className="font-semibold text-gold">{suggestion}</span>
           </p>
         </div>
 

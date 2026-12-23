@@ -7,6 +7,7 @@ import { absoluteUrl, durationLabel, whatsappUrl } from "@/lib/utils";
 import { buttonClass, ButtonLink } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { JsonLd, PhotoFrame, PriceLabel } from "@/components/ui/primitives";
+import { packageArt } from "@/data/art";
 import { getBusiness } from "@/services/settings";
 import { EnquirySection } from "@/components/enquiry/enquiry-section";
 
@@ -30,10 +31,10 @@ export default async function PackagePage({ params }: PageProps<"/packages/[slug
   return (
     <>
       {/* hero */}
-      <section className="bg-kumkum-pattern relative overflow-hidden">
-        <div className="mandala pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+      <section className="px-2.5 md:px-5">
+        <div className="mx-auto max-w-[1400px] rounded-md bg-navy">
         <div className="container-page relative py-8 md:py-12">
-          <Link href="/packages" className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-haldi">
+          <Link href="/packages" className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-gold">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All packages
           </Link>
           <div className="mt-6 grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
@@ -42,11 +43,11 @@ export default async function PackagePage({ params }: PageProps<"/packages/[slug
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" /> {pkg.destination} · {duration}
               </p>
               <h1 className="mt-4 text-[34px] leading-tight text-white md:text-5xl">{pkg.name}</h1>
-              <div className="ornament mt-5" />
               <p className="mt-5 max-w-xl text-white/75 md:text-lg">{pkg.summary}</p>
             </div>
-            <PhotoFrame src={pkg.image?.src} alt={pkg.image?.alt ?? pkg.name} label={pkg.destination} priority className="rounded-[12px] ring-1 ring-white/10" />
+            <PhotoFrame src={pkg.image?.src} alt={pkg.image?.alt ?? pkg.name} art={packageArt(pkg)} priority className="rounded-md ring-1 ring-white/10" />
           </div>
+        </div>
         </div>
       </section>
 
@@ -58,8 +59,8 @@ export default async function PackagePage({ params }: PageProps<"/packages/[slug
               <h2 className="text-2xl md:text-3xl">Places covered</h2>
               <ul className="mt-5 flex flex-wrap gap-2.5">
                 {pkg.places.map((p) => (
-                  <li key={p} className="inline-flex items-center gap-2 rounded-full border border-line bg-chandan px-4 py-2 text-sm font-medium text-kumkum">
-                    <MapPin className="h-4 w-4 text-haldi-dark" aria-hidden="true" /> {p}
+                  <li key={p} className="inline-flex items-center gap-2 rounded-full border border-line bg-mist px-4 py-2 text-sm font-medium text-navy">
+                    <MapPin className="h-4 w-4 text-navy" aria-hidden="true" /> {p}
                   </li>
                 ))}
               </ul>
@@ -68,14 +69,13 @@ export default async function PackagePage({ params }: PageProps<"/packages/[slug
             {/* itinerary */}
             <div>
               <h2 className="text-2xl md:text-3xl">Day-wise itinerary</h2>
-              <ol className="relative mt-6 space-y-8 before:absolute before:left-[21px] before:top-2 before:bottom-2 before:w-0.5 before:bg-haldi/30">
+              <ol className="relative mt-6 space-y-8 before:absolute before:left-[21px] before:top-2 before:bottom-2 before:w-0.5 before:bg-line">
                 {pkg.itinerary.map((d) => (
                   <li key={d.day} className="relative flex gap-5">
-                    <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-haldi font-serif text-lg font-bold text-kumkum ring-4 ring-white">
+                    <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy text-lg font-bold text-white ring-4 ring-white">
                       {d.day}
                     </span>
                     <div className="pt-1.5">
-                      <p className="badge">Day {d.day}</p>
                       <h3 className="mt-0.5 text-xl">{d.title}</h3>
                       <p className="mt-2 text-muted">{d.description}</p>
                     </div>
@@ -86,7 +86,7 @@ export default async function PackagePage({ params }: PageProps<"/packages/[slug
 
             {/* inclusions / exclusions */}
             <div className="grid gap-6 md:grid-cols-2">
-              <div className="rounded-[12px] border border-emerald-200 bg-emerald-50/50 p-6">
+              <div className="rounded-md border border-emerald-200 bg-emerald-50/50 p-6">
                 <h2 className="text-xl">Inclusions</h2>
                 <ul className="mt-4 space-y-2.5">
                   {pkg.inclusions.map((i) => (
@@ -96,7 +96,7 @@ export default async function PackagePage({ params }: PageProps<"/packages/[slug
                   ))}
                 </ul>
               </div>
-              <div className="rounded-[12px] border border-red-200 bg-red-50/50 p-6">
+              <div className="rounded-md border border-red-200 bg-red-50/50 p-6">
                 <h2 className="text-xl">Exclusions</h2>
                 <ul className="mt-4 space-y-2.5">
                   {pkg.exclusions.map((i) => (
@@ -109,9 +109,9 @@ export default async function PackagePage({ params }: PageProps<"/packages/[slug
             </div>
 
             {/* important info */}
-            <div className="rounded-[12px] border border-haldi/40 bg-haldi-soft p-6">
+            <div className="rounded-md border border-line bg-mist p-6">
               <h2 className="flex items-center gap-2 text-xl">
-                <Info className="h-5 w-5 text-haldi-text" aria-hidden="true" /> Important information
+                <Info className="h-5 w-5 text-brand" aria-hidden="true" /> Important information
               </h2>
               <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm text-ink/80">
                 {pkg.importantInfo.map((i) => (
@@ -129,7 +129,7 @@ export default async function PackagePage({ params }: PageProps<"/packages/[slug
                     <li key={v.slug}>
                       <Link href={`/vehicles/${v.slug}`} className="card flex items-center justify-between gap-3 p-4">
                         <span>
-                          <span className="block font-semibold text-kumkum">{v.name}</span>
+                          <span className="block font-semibold text-navy">{v.name}</span>
                           <span className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">
                             <Users className="h-3.5 w-3.5" aria-hidden="true" /> {v.seats} seats · {v.ac ? "AC" : "Non-AC"}
                           </span>
@@ -145,8 +145,8 @@ export default async function PackagePage({ params }: PageProps<"/packages/[slug
 
           {/* facts panel */}
           <aside className="lg:sticky lg:top-24 lg:self-start">
-            <div className="overflow-hidden rounded-[12px] border border-line shadow-[var(--shadow-soft)]">
-              <div className="bg-kumkum p-5">
+            <div className="overflow-hidden rounded-md border border-line shadow-[var(--shadow-soft)]">
+              <div className="bg-navy p-5">
                 <PriceLabel price={pkg.price} light className="[&_span:last-child]:text-xl" />
               </div>
               <dl className="divide-y divide-line text-sm">
@@ -159,9 +159,9 @@ export default async function PackagePage({ params }: PageProps<"/packages/[slug
                   return (
                     <div key={k as string} className="flex items-center justify-between gap-3 px-5 py-3.5">
                       <dt className="flex items-center gap-2 text-muted">
-                        <Ico className="h-4 w-4 text-haldi-dark" aria-hidden="true" /> {k as string}
+                        <Ico className="h-4 w-4 text-navy" aria-hidden="true" /> {k as string}
                       </dt>
-                      <dd className="font-semibold text-kumkum">{v as string}</dd>
+                      <dd className="font-semibold text-navy">{v as string}</dd>
                     </div>
                   );
                 })}
