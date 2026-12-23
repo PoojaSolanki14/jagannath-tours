@@ -105,7 +105,7 @@ export const vehicles: Vehicle[] = [
   },
   {
     slug: "kia-7-seater",
-    name: "Kia Carens (7 Seater)",
+    name: "Kia Sorento (7 Seater)",
     category: "Car",
     seats: 7,
     ac: true,
