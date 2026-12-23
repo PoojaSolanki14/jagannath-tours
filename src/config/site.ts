@@ -27,6 +27,8 @@ export const site = {
     postalCode: "361335",
     country: "IN",
   },
+  /** advance needed to confirm a booking, in percent; shown across the site */
+  advancePercent: 50,
   hours: "24x7 support — open all days",
   /** Google Maps embed URL for the contact page — replace with the exact office pin */
   mapEmbed:

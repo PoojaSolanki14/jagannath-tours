@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Plus } from "lucide-react";
+import { IndianRupee, Plus } from "lucide-react";
+import { site } from "@/config/site";
 import type { Faq, Price } from "@/types/content";
 import { cn, priceText } from "@/lib/utils";
 
@@ -64,6 +65,21 @@ export function PriceLabel({ price, className, light }: { price: Price; classNam
         {priceText(price)}
       </span>
     </p>
+  );
+}
+
+/* ---------- Highlighted advance payment rule (percentage is set in src/config/site.ts) ---------- */
+export function AdvanceNote({ className }: { className?: string }) {
+  return (
+    <div className={cn("flex items-center gap-4 rounded-md border-2 border-gold bg-[#fff7e3] p-4 text-left", className)}>
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-white">
+        <IndianRupee className="h-5 w-5" aria-hidden="true" />
+      </span>
+      <p className="leading-snug">
+        <strong className="block text-lg font-bold text-navy">{site.advancePercent}% advance payment</strong>
+        <span className="text-[15px] text-ink">Pay {site.advancePercent}% of the total fare first to confirm your booking.</span>
+      </p>
+    </div>
   );
 }
 

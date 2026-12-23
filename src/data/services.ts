@@ -1,4 +1,5 @@
 import type { Service, ServiceSlug } from "@/types/content";
+import { site } from "@/config/site";
 import { publish } from "@/lib/publish";
 
 /**
@@ -26,7 +27,7 @@ export const services: Service[] = publish<Service[]>([
     steps: [
       { title: "Send an enquiry", text: "Share your dates, pickup point, destination and group size." },
       { title: "Get a quotation", text: "Our team calls or messages you with vehicle options and price." },
-      { title: "Confirm your booking", text: "Confirm the plan and pay the advance, if applicable." },
+      { title: "Confirm your booking", text: `Confirm the plan and pay ${site.advancePercent}% in advance.` },
       { title: "Enjoy the journey", text: "Your driver arrives at the pickup point on time." },
     ],
     pricingNote:

@@ -3,6 +3,7 @@ import { site } from "@/config/site";
 import { telLink, whatsappUrl } from "@/lib/utils";
 import { getBusiness } from "@/services/settings";
 import { buttonClass } from "@/components/ui/button";
+import { AdvanceNote } from "@/components/ui/primitives";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { EnquiryForm } from "./enquiry-form";
 import type { ComponentProps } from "react";
@@ -32,6 +33,7 @@ export async function EnquirySection({
           <p className="eyebrow-dark mb-3.5">Enquire now</p>
           <h2 className="text-[32px] leading-[1.1] md:text-[44px]">{title}</h2>
           <p className="mt-5 text-muted">{text}</p>
+          <AdvanceNote className="mt-6" />
 
           <div className="mt-8 space-y-3">
             <a

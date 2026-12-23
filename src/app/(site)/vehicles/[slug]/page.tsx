@@ -6,7 +6,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { priceText, whatsappUrl } from "@/lib/utils";
 import { buttonClass, ButtonLink } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/icons";
-import { JsonLd, PhotoFrame, PriceLabel, SectionHeading } from "@/components/ui/primitives";
+import { AdvanceNote, JsonLd, PhotoFrame, PriceLabel, SectionHeading } from "@/components/ui/primitives";
 import { vehicleArt } from "@/data/art";
 import { VehicleCard } from "@/components/cards";
 import { getBusiness } from "@/services/settings";
@@ -73,6 +73,7 @@ export default async function VehiclePage({ params }: PageProps<"/vehicles/[slug
             <div className="mt-6 rounded-md border border-line p-5">
               <PriceLabel price={vehicle.price} className="text-xl" />
               <p className="mt-1 text-xs text-muted">Final fare depends on route, dates and duration.</p>
+              <AdvanceNote className="mt-4" />
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 <ButtonLink href="#enquire" size="lg">
                   Enquire Now

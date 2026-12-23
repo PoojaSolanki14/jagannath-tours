@@ -6,7 +6,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { absoluteUrl, durationLabel, whatsappUrl } from "@/lib/utils";
 import { buttonClass, ButtonLink } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/icons";
-import { JsonLd, PhotoFrame, PriceLabel } from "@/components/ui/primitives";
+import { AdvanceNote, JsonLd, PhotoFrame, PriceLabel } from "@/components/ui/primitives";
 import { packageArt } from "@/data/art";
 import { getBusiness } from "@/services/settings";
 import { EnquirySection } from "@/components/enquiry/enquiry-section";
@@ -167,6 +167,7 @@ export default async function PackagePage({ params }: PageProps<"/packages/[slug
                 })}
               </dl>
               <div className="space-y-3 p-5 pt-2">
+                <AdvanceNote className="mb-4" />
                 <ButtonLink href="#enquire" size="lg" className="w-full">
                   Enquire about this tour
                 </ButtonLink>

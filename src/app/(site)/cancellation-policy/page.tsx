@@ -20,7 +20,7 @@ export default function CancellationPage() {
       </p>
       <h2>Refunds</h2>
       <p>
-        Refund terms depend on your booking. Please ask us for the terms that apply to you before you pay an advance.
+        Refund terms depend on your booking. Please ask us for the terms that apply to you before you pay the {site.advancePercent}% advance.
       </p>
       <h2>Changes to bookings</h2>
       <p>We will try to accommodate date or vehicle changes, subject to availability. Any change in fare will be confirmed before it applies.</p>

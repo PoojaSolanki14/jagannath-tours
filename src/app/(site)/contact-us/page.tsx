@@ -4,7 +4,7 @@ import { addressLine, getBusiness } from "@/services/settings";
 import { pageMetadata } from "@/lib/seo";
 import { telLink, whatsappUrl } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/ui/icons";
-import { PageBanner } from "@/components/ui/primitives";
+import { AdvanceNote, PageBanner } from "@/components/ui/primitives";
 import { EnquiryForm } from "@/components/enquiry/enquiry-form";
 
 export const metadata = pageMetadata({
@@ -71,6 +71,7 @@ export default async function ContactPage() {
 
           <div className="rounded-md border border-line bg-white p-5 shadow-[var(--shadow-soft)] md:p-8">
             <h2 className="mb-6 text-2xl md:text-3xl">Send an enquiry</h2>
+            <AdvanceNote className="mb-6" />
             <EnquiryForm />
           </div>
         </div>

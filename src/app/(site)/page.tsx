@@ -10,7 +10,7 @@ import { whyChooseUs } from "@/data/misc";
 import { site } from "@/config/site";
 import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icons";
-import { FaqList, JsonLd, PhotoFrame, SectionHeading } from "@/components/ui/primitives";
+import { AdvanceNote, FaqList, JsonLd, PhotoFrame, SectionHeading } from "@/components/ui/primitives";
 import { TripFinder } from "@/components/trip-finder";
 import { YatraPlanner } from "@/components/yatra-planner";
 import { PackageCard, VehicleCard } from "@/components/cards";
@@ -92,6 +92,7 @@ export default async function HomePage() {
         </div>
         <div className="mx-auto max-w-[1240px] xl:px-0">
           <TripFinder destinations={destinations.map((d) => d.name)} whatsapp={site.whatsapp} />
+          <AdvanceNote className="mt-5" />
           <ul className="grid grid-cols-2 gap-x-4 gap-y-3 border-b border-line px-2 py-7 text-[15px] text-muted lg:flex lg:justify-between">
             {promises.map((p) => (
               <li key={p.text} className="flex items-center gap-2.5">

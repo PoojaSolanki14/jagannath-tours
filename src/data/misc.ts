@@ -1,3 +1,4 @@
+import { site } from "@/config/site";
 import type { Destination, Faq, GalleryItem, Testimonial } from "@/types/content";
 
 /** General FAQs used on the homepage and /faq. TODO(content): review every answer. */
@@ -19,7 +20,7 @@ export const generalFaqs: Faq[] = [
   },
   {
     question: "Is an advance payment required?",
-    answer: "TODO(content): describe your advance payment policy.",
+    answer: `Yes. You pay ${site.advancePercent}% of the total fare in advance to confirm your booking.`,
   },
   {
     question: "What is your cancellation policy?",
