@@ -55,8 +55,38 @@
       }
     ]
   },
-  "packages": {},
-  "destinations": {},
+  "packages": {
+    "dwarka-darshan-1-day": [
+      {
+        "src": "/images/packages/dwarka-darshan-1-day/01-dwarka.jpg",
+        "alt": "Dwarka"
+      }
+    ],
+    "dwarka-shivrajpur-2-days": [
+      {
+        "src": "/images/packages/dwarka-shivrajpur-2-days/01-shivrajpur-beach.jpg",
+        "alt": "Shivrajpur beach"
+      }
+    ],
+    "dwarka-somnath-3-days": [
+      {
+        "src": "/images/packages/dwarka-somnath-3-days/01-somnath.jpg",
+        "alt": "Somnath"
+      }
+    ],
+    "saurashtra-pilgrimage-5-days": [
+      {
+        "src": "/images/packages/saurashtra-pilgrimage-5-days/01-saurashtra.jpg",
+        "alt": "Saurashtra"
+      }
+    ]
+  },
+  "destinations": {
+    "bet-dwarka": "/images/destinations/bet-dwarka.jpg",
+    "nageshwar-jyotirlinga": "/images/destinations/nageshwar-jyotirlinga.jpg",
+    "shivrajpur-beach": "/images/destinations/shivrajpur-beach.jpg",
+    "somnath": "/images/destinations/somnath.jpg"
+  },
   "gallery": [],
   "about": null,
   "hero": "/images/hero/01-tempo-traveller.jpg"
