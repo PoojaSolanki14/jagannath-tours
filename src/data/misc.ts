@@ -23,6 +23,10 @@ export const generalFaqs: Faq[] = [
     answer: `Yes. You pay ${site.advancePercent}% of the total fare in advance to confirm your booking.`,
   },
   {
+    question: "When do I pay the balance, and how?",
+    answer: "You pay the balance at pickup. We accept UPI and cash.",
+  },
+  {
     question: "Can I get a refund if I cancel?",
     answer: "No. There is no refund if you cancel, but you can postpone or extend your travel date. New dates depend on vehicle availability.",
   },
