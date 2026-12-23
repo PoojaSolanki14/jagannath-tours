@@ -72,7 +72,7 @@ export default async function HomePage() {
           </div>
           <div className="container-page pt-10 pb-[300px] md:pt-16 md:pb-[340px] xl:self-center xl:py-16">
             <p className="text-lg font-semibold text-gold" lang="gu">
-              ॥ શ્રી દ્વારકાધીશ ॥
+              ॥ જય દ્વારકાધીશ ॥
             </p>
             <h1 className="mt-4 max-w-[620px] text-[42px] leading-[1.04] text-white sm:text-[56px] xl:text-[68px]">
               {heroText.heading ?? "Your Dwarka yatra, planned by locals."}
