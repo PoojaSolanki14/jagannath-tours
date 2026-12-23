@@ -64,7 +64,7 @@ export const services: Service[] = publish<Service[]>([
     benefits: [
       { title: "Day-wise plans", text: "Know exactly what each day looks like before you travel.", icon: "calendar" },
       { title: "Local knowledge", text: "Timed around temple darshan and local conditions.", icon: "sparkles" },
-      { title: "Customisable", text: "Add or remove places, days or hotel nights.", icon: "route" },
+      { title: "Customisable", text: "Add or remove places or days.", icon: "route" },
       { title: "One point of contact", text: "A single team handles your whole trip.", icon: "headset" },
     ],
     steps: [
@@ -74,7 +74,7 @@ export const services: Service[] = publish<Service[]>([
       { title: "Travel stress-free", text: "Your vehicle and driver are ready on the day." },
     ],
     pricingNote:
-      "Package prices depend on the number of travellers, the vehicle, hotel choice and season. Some packages show a starting price; others are quoted on request.",
+      "Package prices depend on the number of travellers, the vehicle and season. Tolls and parking are included. Hotels are not included. Some packages show a starting price; others are quoted on request.",
     faqs: [
       {
         question: "Can I customise a tour package?",
@@ -82,7 +82,7 @@ export const services: Service[] = publish<Service[]>([
       },
       {
         question: "Are hotels included?",
-        answer: "Each package lists its inclusions and exclusions. If you need hotels, mention it in your enquiry.",
+        answer: "No. Hotels are not included in our tour packages. Tolls and parking are included.",
       },
     ],
     seoTitle: "Dwarka Tour Packages",

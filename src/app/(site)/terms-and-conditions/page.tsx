@@ -24,7 +24,16 @@ export default function TermsPage() {
         balance is due at pickup. You can pay by UPI or cash.
       </p>
       <h2>Charges not included</h2>
-      <p>Unless your quotation says otherwise, tolls, parking, state permits and entry tickets are charged as applicable.</p>
+      <ul>
+        <li>
+          <strong>Tour packages:</strong> tolls and parking are included. Hotels are not included. Each package page lists what else is
+          and is not included.
+        </li>
+        <li>
+          <strong>Other bookings:</strong> unless your quotation says otherwise, tolls, parking, state permits and entry tickets are
+          charged as applicable.
+        </li>
+      </ul>
       <h2>Travel</h2>
       <ul>
         <li>Please be ready at the pickup point at the agreed time.</li>
