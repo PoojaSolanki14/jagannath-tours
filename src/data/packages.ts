@@ -8,6 +8,12 @@ import type { TourPackage } from "@/types/content";
 export const packages: TourPackage[] = [
   {
     slug: "dwarka-darshan-1-day",
+    credit: {
+      text: "Soulful sunshine (cropped)",
+      source: "https://commons.wikimedia.org/wiki/File:Samudra_Narayan_Temple_in_Dwarka,_Gomti_Sangam_Ghat.jpg",
+      licence: "CC BY-SA 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
     name: "Dwarka Darshan — 1 Day",
     destination: "Dwarka",
     durationDays: 1,
@@ -105,6 +111,12 @@ export const packages: TourPackage[] = [
   },
   {
     slug: "saurashtra-pilgrimage-5-days",
+    credit: {
+      text: "VasuVR (cropped)",
+      source: "https://commons.wikimedia.org/wiki/File:Guj21_Girnar_Ropeway_view_Jain_temples_Bhavnath.jpg",
+      licence: "CC BY-SA 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
     name: "Saurashtra Pilgrimage — 5 Days",
     destination: "Saurashtra",
     durationDays: 5,

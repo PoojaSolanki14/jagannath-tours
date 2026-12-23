@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { IndianRupee, Plus } from "lucide-react";
 import { site } from "@/config/site";
-import type { Faq, Price } from "@/types/content";
+import type { Faq, Price, PhotoCredit } from "@/types/content";
 import { cn, priceText } from "@/lib/utils";
 
 /* ---------- Page banner: inset navy block, same shape as the homepage hero ---------- */
@@ -105,6 +105,23 @@ export function PhotoFrame({
     <div className={cn("relative aspect-video overflow-hidden bg-mist", className)}>
       {image && <Image src={image} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />}
     </div>
+  );
+}
+
+/* ---------- Photo credit required by some free licences ---------- */
+export function PhotoCreditLine({ credit, className }: { credit: PhotoCredit; className?: string }) {
+  const link = "underline underline-offset-2 hover:no-underline";
+  return (
+    <p className={cn("text-xs text-muted", className)}>
+      Photo:{" "}
+      <a href={credit.source} target="_blank" rel="noopener noreferrer" className={link}>
+        {credit.text}
+      </a>
+      ,{" "}
+      <a href={credit.licenceUrl} target="_blank" rel="noopener noreferrer" className={link}>
+        {credit.licence}
+      </a>
+    </p>
   );
 }
 

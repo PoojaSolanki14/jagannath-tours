@@ -48,7 +48,16 @@ export const gallery: GalleryItem[] = [];
 /** Places near Dwarka. TODO(content): keep only the places you actually serve. */
 export const destinations: Destination[] = [
   { name: "Bet Dwarka", text: "Island temple reached by road over the Sudarshan Setu bridge." },
-  { name: "Nageshwar Jyotirlinga", text: "One of the twelve Jyotirlingas of Lord Shiva." },
+  {
+    name: "Nageshwar Jyotirlinga",
+    text: "One of the twelve Jyotirlingas of Lord Shiva.",
+    credit: {
+      text: "TeshTesh (cropped)",
+      source: "https://commons.wikimedia.org/wiki/File:Nageshvara_temple_and_colossal_Shiva_statue_Gujarat_India.jpg",
+      licence: "CC BY-SA 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+  },
   { name: "Shivrajpur Beach", text: "A clean Blue Flag beach a short drive from Dwarka." },
   { name: "Somnath", text: "The first of the twelve Jyotirlingas, on the Saurashtra coast." },
   {

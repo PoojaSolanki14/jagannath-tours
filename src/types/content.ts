@@ -88,6 +88,7 @@ export type TourPackage = {
   vehicleSlugs: string[];
   price: Price;
   image?: { src: string; alt: string };
+  credit?: PhotoCredit;
   featured: boolean;
   published: boolean;
   seoTitle?: string;
@@ -120,10 +121,12 @@ export type Testimonial = {
 
 export type GalleryItem = { src: string; alt: string; category: "Fleet" | "Destinations" | "Team" | "Trips" };
 
+/** Shown with a photo when its licence asks for a credit. Remove it if you replace the photo. */
+export type PhotoCredit = { text: string; source: string; licence: string; licenceUrl: string };
+
 export type Destination = {
   name: string;
   text: string;
   image?: string;
-  /** shown under the photo when its licence asks for a credit; remove it if you replace the photo */
-  credit?: { text: string; source: string; licence: string; licenceUrl: string };
+  credit?: PhotoCredit;
 };

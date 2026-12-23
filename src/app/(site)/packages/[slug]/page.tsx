@@ -6,7 +6,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { absoluteUrl, durationLabel, whatsappUrl } from "@/lib/utils";
 import { buttonClass, ButtonLink } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/icons";
-import { AdvanceNote, JsonLd, PhotoFrame, PriceLabel } from "@/components/ui/primitives";
+import { AdvanceNote, JsonLd, PhotoCreditLine, PhotoFrame, PriceLabel } from "@/components/ui/primitives";
 import { packageArt } from "@/data/art";
 import { getBusiness } from "@/services/settings";
 import { EnquirySection } from "@/components/enquiry/enquiry-section";
@@ -45,7 +45,10 @@ export default async function PackagePage({ params }: PageProps<"/packages/[slug
               <h1 className="mt-4 text-[34px] leading-tight text-white md:text-5xl">{pkg.name}</h1>
               <p className="mt-5 max-w-xl text-white/75 md:text-lg">{pkg.summary}</p>
             </div>
-            <PhotoFrame src={pkg.image?.src} alt={pkg.image?.alt ?? pkg.name} art={packageArt(pkg)} priority className="rounded-md ring-1 ring-white/10" />
+            <div>
+              <PhotoFrame src={pkg.image?.src} alt={pkg.image?.alt ?? pkg.name} art={packageArt(pkg)} priority className="rounded-md ring-1 ring-white/10" />
+              {pkg.image && pkg.credit && <PhotoCreditLine credit={pkg.credit} className="mt-2 text-white/70" />}
+            </div>
           </div>
         </div>
         </div>

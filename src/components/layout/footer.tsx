@@ -11,7 +11,7 @@ export async function Footer() {
   const b = await getBusiness();
   return (
     <footer className="border-t border-line bg-mist text-muted">
-      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:py-16">
+      <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_1fr_auto] lg:py-16">
         <div>
           <Logo />
           <p className="mt-5 text-[15px] leading-relaxed">
@@ -32,7 +32,7 @@ export async function Footer() {
           <ul className="space-y-3 text-[15px]">
             <li className="flex gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-navy" aria-hidden="true" />
-              <span className="min-w-0">{addressLine(b.address)}</span>
+              <span className="min-w-0 lg:max-w-64">{addressLine(b.address)}</span>
             </li>
             {b.owners.map((o) => (
               <li key={o.phone}>
@@ -54,7 +54,7 @@ export async function Footer() {
               <li>
                 <a href={`mailto:${b.email}`} className="flex items-center gap-3 hover:text-brand">
                   <Mail className="h-4 w-4 shrink-0 text-navy" aria-hidden="true" />
-                  <span className="min-w-0 wrap-anywhere">{b.email}</span>
+                  <span className="whitespace-nowrap text-[13px] min-[360px]:text-[15px]">{b.email}</span>
                 </a>
               </li>
             )}

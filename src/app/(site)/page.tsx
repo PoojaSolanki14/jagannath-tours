@@ -10,7 +10,7 @@ import { whyChooseUs } from "@/data/misc";
 import { site } from "@/config/site";
 import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icons";
-import { AdvanceNote, FaqList, JsonLd, PhotoFrame, SectionHeading } from "@/components/ui/primitives";
+import { AdvanceNote, FaqList, JsonLd, PhotoCreditLine, PhotoFrame, SectionHeading } from "@/components/ui/primitives";
 import { TripFinder } from "@/components/trip-finder";
 import { YatraPlanner } from "@/components/yatra-planner";
 import { PackageCard, VehicleCard } from "@/components/cards";
@@ -229,18 +229,7 @@ export default async function HomePage() {
                   <MapPin className="h-5 w-5 text-brand" aria-hidden="true" /> {d.name}
                 </h3>
                 <p className="mt-1 text-[15px] text-muted">{d.text}</p>
-                {d.image && d.credit && (
-                  <p className="mt-1 text-xs text-muted">
-                    Photo:{" "}
-                    <a href={d.credit.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-navy">
-                      {d.credit.text}
-                    </a>
-                    ,{" "}
-                    <a href={d.credit.licenceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-navy">
-                      {d.credit.licence}
-                    </a>
-                  </p>
-                )}
+                {d.image && d.credit && <PhotoCreditLine credit={d.credit} className="mt-1" />}
               </article>
             ))}
           </div>
