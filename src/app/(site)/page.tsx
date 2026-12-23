@@ -56,17 +56,17 @@ export default async function HomePage() {
       <section className="px-2.5 md:px-5">
         <div className="relative isolate mx-auto flex max-w-[1400px] overflow-hidden rounded-t-md bg-navy-dark md:rounded-md xl:min-h-[580px]">
           {/* phones: the picture sits under the text; wide screens: it fills the whole block */}
-          <div className="absolute inset-x-0 bottom-0 -z-10 h-[330px] md:h-[400px] xl:h-full">
+          <div className="absolute inset-x-0 bottom-0 -z-10 h-[330px] md:h-[400px] xl:left-[18%] xl:h-full">
             <Image
               src={heroPhoto ?? heroArt}
-              alt="A Tempo Traveller on the road beside the temple at Dwarka"
+              alt="Jagannath Tours Tempo Traveller at Dwarka"
               fill
               priority
               sizes="(min-width: 1400px) 1400px, 100vw"
-              className="object-cover object-[100%_60%] xl:object-[100%_10%]"
+              className="object-cover object-[100%_100%]"
             />
             <div
-              className="absolute inset-0 bg-gradient-to-b from-navy-dark to-transparent to-60% xl:bg-gradient-to-r xl:from-navy-dark/95 xl:via-navy-dark/65 xl:via-40% xl:to-75%"
+              className="absolute inset-0 bg-gradient-to-b from-navy-dark to-transparent to-60% xl:bg-gradient-to-r xl:via-navy-dark/60 xl:via-25% xl:to-55%"
               aria-hidden="true"
             />
           </div>
@@ -107,7 +107,7 @@ export default async function HomePage() {
       <section className="section">
         <div className="container-page">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <SectionHeading eyebrow="Our vehicles" title="A seat for everyone in the family" text="From a 7 seater car to a 20 seater Tempo Traveller." className="mb-0" />
+            <SectionHeading eyebrow="Our vehicles" title="A seat for everyone in the family" text="From a compact car to a 25 seater Tempo Traveller." className="mb-0" />
             <MoreLink href="/vehicles">View all vehicles</MoreLink>
           </div>
           <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Browse by service">

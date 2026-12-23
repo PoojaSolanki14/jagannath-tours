@@ -34,18 +34,17 @@ export async function Footer() {
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-navy" aria-hidden="true" />
               <span>{addressLine(b.address)}</span>
             </li>
-            <li>
-              <a href={telLink(b.phone)} className="flex items-center gap-3 hover:text-brand">
-                <Phone className="h-4 w-4 text-navy" aria-hidden="true" /> {b.phone}
-              </a>
-            </li>
-            {b.phone2 && (
-              <li>
-                <a href={telLink(b.phone2)} className="flex items-center gap-3 hover:text-brand">
-                  <Phone className="h-4 w-4 text-navy" aria-hidden="true" /> {b.phone2}
+            {b.owners.map((o) => (
+              <li key={o.phone}>
+                <a href={telLink(o.phone)} className="flex gap-3 hover:text-brand">
+                  <Phone className="mt-1 h-4 w-4 shrink-0 text-navy" aria-hidden="true" />
+                  <span className="leading-snug">
+                    <span className="block font-semibold text-navy">{o.name}</span>
+                    {o.phone}
+                  </span>
                 </a>
               </li>
-            )}
+            ))}
             <li>
               <a href={whatsappUrl(b.whatsapp)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-brand">
                 <WhatsAppIcon className="h-4 w-4 text-navy" /> WhatsApp us

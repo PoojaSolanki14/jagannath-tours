@@ -79,7 +79,7 @@ export function YatraPlanner({ vehicles, whatsapp }: { vehicles: VehicleOption[]
   const vehicle = sorted.find((v) => v.seats >= people);
   const count = vehicle ? 1 : sorted.length ? Math.ceil(people / sorted[sorted.length - 1].seats) : 0;
   const sameSize = sorted.filter((v) => v.seats === vehicle?.seats).map((v) => v.name);
-  const suggestion = vehicle ? sameSize.join(" or ") : sorted.length ? `${count} × ${sorted[sorted.length - 1].name}` : "We will suggest one";
+  const suggestion = vehicle ? sameSize.join(", ").replace(/, ([^,]*)$/, " or $1") : sorted.length ? `${count} × ${sorted[sorted.length - 1].name}` : "We will suggest one";
 
   const message = [
     `Hello ${site.name}, I planned this yatra on your website:`,

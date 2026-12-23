@@ -45,24 +45,19 @@ export async function EnquirySection({
               <WhatsAppIcon className="h-5 w-5" /> Chat on WhatsApp
             </a>
             <ul className="space-y-3 pt-4 text-base text-muted">
-              <li>
-                <a href={telLink(b.phone)} className="inline-flex items-center gap-3 hover:text-navy">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-navy">
-                    <Phone className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  {b.phone}
-                </a>
-              </li>
-              {b.phone2 && (
-                <li>
-                  <a href={telLink(b.phone2)} className="inline-flex items-center gap-3 hover:text-navy">
+              {b.owners.map((o) => (
+                <li key={o.phone}>
+                  <a href={telLink(o.phone)} className="inline-flex items-center gap-3 hover:text-navy">
                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-navy">
                       <Phone className="h-4 w-4" aria-hidden="true" />
                     </span>
-                    {b.phone2}
+                    <span className="leading-tight">
+                      <span className="block font-semibold text-navy">{o.name}</span>
+                      {o.phone}
+                    </span>
                   </a>
                 </li>
-              )}
+              ))}
               {b.email && (
                 <li>
                   <a href={`mailto:${b.email}`} className="inline-flex items-center gap-3 hover:text-navy">

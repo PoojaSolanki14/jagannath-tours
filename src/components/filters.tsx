@@ -7,9 +7,11 @@ import { PackageCard, VehicleCard } from "@/components/cards";
 import { Input, Select } from "@/components/enquiry/fields";
 
 const capacityBands = [
-  { value: "1-7", label: "Up to 7", min: 1, max: 7 },
+  { value: "1-4", label: "Up to 4", min: 1, max: 4 },
+  { value: "5-7", label: "5 – 7", min: 5, max: 7 },
   { value: "8-12", label: "8 – 12", min: 8, max: 12 },
-  { value: "13+", label: "13 and above", min: 13, max: 999 },
+  { value: "13-20", label: "13 – 20", min: 13, max: 20 },
+  { value: "21+", label: "21 and above", min: 21, max: 999 },
 ];
 
 function Empty({ onReset }: { onReset: () => void }) {
@@ -94,7 +96,7 @@ export function VehicleBrowser({ vehicles }: { vehicles: Vehicle[] }) {
         </button>
       </FilterBar>
       {list.length ? (
-        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((v) => (
             <VehicleCard key={v.slug} vehicle={v} />
           ))}

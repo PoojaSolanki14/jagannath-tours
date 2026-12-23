@@ -1,8 +1,57 @@
 {
-  "vehicles": {},
+  "vehicles": {
+    "innova-crysta": [
+      {
+        "src": "/images/vehicles/innova-crysta/01-front.jpg",
+        "alt": "Front"
+      }
+    ],
+    "kia-7-seater": [
+      {
+        "src": "/images/vehicles/kia-7-seater/01-front.jpg",
+        "alt": "Front"
+      }
+    ],
+    "maruti-ertiga": [
+      {
+        "src": "/images/vehicles/maruti-ertiga/01-front.jpg",
+        "alt": "Front"
+      }
+    ],
+    "tempo-traveller-12-seater": [
+      {
+        "src": "/images/vehicles/tempo-traveller-12-seater/01-front.jpg",
+        "alt": "Front"
+      }
+    ],
+    "tempo-traveller-17-seater": [
+      {
+        "src": "/images/vehicles/tempo-traveller-17-seater/01-front.jpg",
+        "alt": "Front"
+      }
+    ],
+    "tempo-traveller-20-seater": [
+      {
+        "src": "/images/vehicles/tempo-traveller-20-seater/01-front.jpg",
+        "alt": "Front"
+      }
+    ],
+    "tempo-traveller-25-seater": [
+      {
+        "src": "/images/vehicles/tempo-traveller-25-seater/01-front.jpg",
+        "alt": "Front"
+      }
+    ],
+    "toyota-glanza": [
+      {
+        "src": "/images/vehicles/toyota-glanza/01-front.jpg",
+        "alt": "Front"
+      }
+    ]
+  },
   "packages": {},
   "destinations": {},
   "gallery": [],
   "about": null,
-  "hero": null
+  "hero": "/images/hero/01-tempo-traveller.jpg"
 }

@@ -37,10 +37,15 @@ Until you upload a photo, the website shows a drawing in its place. Your photo r
 ### Vehicle folders
 | Folder name | Vehicle |
 |---|---|
-| `urbania-12-seater` | Force Urbania (12 Seater) |
-| `kia-7-seater` | Kia (7 Seater) |
+| `tempo-traveller-12-seater` | Tempo Traveller (12 Seater) |
+| `tempo-traveller-17-seater` | Tempo Traveller (17 Seater) |
 | `tempo-traveller-20-seater` | Tempo Traveller (20 Seater) |
+| `tempo-traveller-25-seater` | Tempo Traveller (25 Seater) |
+| `urbania-12-seater` | Force Urbania (12 Seater) |
 | `innova-crysta` | Toyota Innova Crysta |
+| `maruti-ertiga` | Maruti Suzuki Ertiga |
+| `kia-7-seater` | Kia Sorento (7 Seater) |
+| `toyota-glanza` | Toyota Glanza |
 
 ### Package folders
 | Folder name | Package |

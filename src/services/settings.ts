@@ -8,6 +8,8 @@ export type Business = {
   phone: string;
   /** optional second number ("" hides it) */
   phone2: string;
+  /** owners with their numbers, in display order */
+  owners: { name: string; phone: string }[];
   whatsapp: string;
   /** "" until a real address is set, which hides it */
   email: string;
@@ -22,6 +24,10 @@ export const defaultBusiness: Business = {
   tagline: site.tagline,
   phone: site.phone,
   phone2: site.phone2,
+  owners: [
+    { name: site.phoneName, phone: site.phone },
+    { name: site.phone2Name, phone: site.phone2 },
+  ].filter((o) => o.phone),
   whatsapp: site.whatsapp,
   email: site.email.endsWith("@example.com") ? "" : site.email,
   address: publish({ ...site.address }),

@@ -6,7 +6,7 @@ import { EnquirySection } from "@/components/enquiry/enquiry-section";
 
 export const metadata = pageMetadata({
   title: "Our Vehicles",
-  description: "Force Urbania, 20 seater Tempo Traveller, Innova Crysta and Kia 7 seater for hire in Dwarka. Compare seating, then enquire.",
+  description: "12 to 25 seater Tempo Travellers, Force Urbania, Innova Crysta, Ertiga, Kia and Glanza for hire in Dwarka. Compare seating, then enquire.",
   path: "/vehicles",
 });
 

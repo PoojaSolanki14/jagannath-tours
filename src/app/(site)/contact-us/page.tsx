@@ -16,9 +16,8 @@ export const metadata = pageMetadata({
 export default async function ContactPage() {
   const b = await getBusiness();
   const a = b.address;
-  const cards = [
-    { icon: Phone, title: "Call / WhatsApp", value: b.phone, href: telLink(b.phone) },
-    ...(b.phone2 ? [{ icon: Phone, title: "Other number", value: b.phone2, href: telLink(b.phone2) }] : []),
+  const cards: { icon: typeof Phone; title: string; value: string; href?: string }[] = [
+    ...b.owners.map((o) => ({ icon: Phone, title: `${o.name}, Owner`, value: o.phone, href: telLink(o.phone) })),
     ...(b.email ? [{ icon: Mail, title: "Email", value: b.email, href: `mailto:${b.email}` }] : []),
     { icon: MapPin, title: "Visit us", value: addressLine(a) },
     { icon: Clock, title: "Support", value: b.hours },

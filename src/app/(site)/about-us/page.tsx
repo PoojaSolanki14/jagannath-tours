@@ -1,11 +1,15 @@
-import { Compass, Eye, HeartHandshake, MapPin } from "lucide-react";
+import { Compass, Eye, HeartHandshake, MapPin, Phone } from "lucide-react";
 import { destinations } from "@/data/misc";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/config/site";
+import { telLink } from "@/lib/utils";
+import { getBusiness } from "@/services/settings";
+import { buttonClass } from "@/components/ui/button";
 import { PageBanner, PhotoFrame, SectionHeading } from "@/components/ui/primitives";
 import { EnquirySection } from "@/components/enquiry/enquiry-section";
 import { paragraphs } from "@/components/rich-text";
 import { heroArt } from "@/data/art";
+import { heroPhoto } from "@/data/photos";
 import { getAboutPhoto, getPageContent } from "@/services/content";
 
 export async function generateMetadata() {
@@ -26,6 +30,7 @@ export async function generateMetadata() {
 export default async function AboutPage() {
   const c = (await getPageContent("about.story"))?.fields ?? {};
   const story = c.story ? paragraphs(c.story) : null;
+  const { owners } = await getBusiness();
   return (
     <>
       <PageBanner eyebrow="About us" title={`Who we are`} subtitle={site.tagline} />
@@ -48,7 +53,26 @@ export default async function AboutPage() {
               )}
             </div>
           </div>
-          <PhotoFrame src={getAboutPhoto()?.src} art={heroArt} alt={getAboutPhoto()?.alt ?? "Tempo Traveller at Dwarka"} className={`rounded-md ${getAboutPhoto() ? "aspect-[4/3]" : "aspect-[20/9]"}`} sizes="(min-width: 1024px) 620px, 100vw" />
+          <PhotoFrame src={getAboutPhoto()?.src ?? heroPhoto ?? undefined} art={heroArt} alt={getAboutPhoto()?.alt ?? "Jagannath Tours Tempo Traveller at Dwarka"} className={`rounded-md ${getAboutPhoto() ? "aspect-[4/3]" : "aspect-[1.95/1]"}`} sizes="(min-width: 1024px) 620px, 100vw" />
+        </div>
+      </section>
+
+      <section className="pb-16 md:pb-24">
+        <div className="container-page">
+          <SectionHeading eyebrow="Owners" title="Talk to us directly" className="mb-8" />
+          <ul className="grid gap-5 md:grid-cols-2">
+            {owners.map((o) => (
+              <li key={o.phone} className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-line p-6">
+                <span>
+                  <span className="block text-2xl font-bold text-navy">{o.name}</span>
+                  <span className="text-muted">Owner, {site.name}</span>
+                </span>
+                <a href={telLink(o.phone)} className={buttonClass("navy", "lg")}>
+                  <Phone className="h-5 w-5" aria-hidden="true" /> {o.phone}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

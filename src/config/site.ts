@@ -15,7 +15,10 @@ export const site = {
 
   // contact details — the main number is also the WhatsApp number
   phone: process.env.NEXT_PUBLIC_PHONE || "+91 70160 90496",
-  /** second number, shown as "Other number" (leave "" to hide it) */
+  /** owners, shown next to their numbers: phoneName goes with phone, phone2Name with phone2 */
+  phoneName: "Ashishbhai Pandya",
+  phone2Name: "Jay Pandya",
+  /** second number (leave "" to hide it) */
   phone2: process.env.NEXT_PUBLIC_PHONE_2 ?? "+91 92270 78679",
   /** digits only, with country code, no plus sign — used for wa.me links */
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "917016090496",

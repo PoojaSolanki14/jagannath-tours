@@ -49,7 +49,8 @@ export function businessJsonLd(b: Business) {
       opens: "00:00",
       closes: "23:59",
     },
-    contactPoint: [b.phone, b.phone2].filter(Boolean).map((t) => ({ "@type": "ContactPoint", telephone: t, contactType: "customer service", hoursAvailable: "Mo-Su 00:00-23:59" })),
+    founder: b.owners.map((o) => ({ "@type": "Person", name: o.name })),
+    contactPoint: b.owners.map((o) => ({ "@type": "ContactPoint", name: o.name, telephone: o.phone, contactType: "customer service", hoursAvailable: "Mo-Su 00:00-23:59" })),
     address: {
       "@type": "PostalAddress",
       streetAddress: a.street || undefined,

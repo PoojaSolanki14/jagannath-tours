@@ -55,7 +55,7 @@ export default async function VehiclePage({ params }: PageProps<"/vehicles/[slug
         <div className="container-page grid gap-10 lg:grid-cols-[1.3fr_1fr]">
           {/* gallery */}
           <div>
-            <PhotoFrame src={main?.src} alt={main?.alt ?? vehicle.name} art={vehicleArt(vehicle)} priority className="rounded-md" sizes="(min-width:1024px) 680px, 100vw" />
+            <PhotoFrame src={main?.src} alt={main?.alt ?? vehicle.name} art={vehicleArt(vehicle)} priority className="aspect-[3/2] rounded-md" sizes="(min-width:1024px) 680px, 100vw" />
             {rest.length > 0 && (
               <div className="mt-3 grid grid-cols-4 gap-3">
                 {rest.slice(0, 4).map((img) => (
