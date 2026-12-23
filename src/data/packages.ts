@@ -12,7 +12,7 @@ export const packages: TourPackage[] = [
     destination: "Dwarka",
     durationDays: 1,
     durationNights: 0,
-    places: ["Dwarkadhish Temple", "Gomti Ghat", "Rukmini Devi Temple", "Nageshwar Jyotirlinga", "Bet Dwarka"],
+    places: ["Gomti Ghat", "Rukmini Devi Temple", "Nageshwar Jyotirlinga", "Bet Dwarka"],
     summary:
       "A one-day circuit of Dwarka's most visited temples, timed around darshan, with a comfortable vehicle and driver.",
     itinerary: [
@@ -20,7 +20,7 @@ export const packages: TourPackage[] = [
         day: 1,
         title: "Dwarka temple circuit",
         description:
-          "Morning darshan at Dwarkadhish Temple and a visit to Gomti Ghat. Continue to Nageshwar Jyotirlinga and Bet Dwarka (boat crossing from Okha), then Rukmini Devi Temple on the way back. Drop at your hotel.",
+          "Morning visit to Gomti Ghat. Continue to Nageshwar Jyotirlinga and Bet Dwarka (boat crossing from Okha), then Rukmini Devi Temple on the way back. Drop at your hotel.",
       },
     ],
     inclusions: ["Vehicle with driver for the day", "Fuel", "Pickup and drop within Dwarka"],
@@ -41,14 +41,14 @@ export const packages: TourPackage[] = [
     destination: "Dwarka & Somnath",
     durationDays: 3,
     durationNights: 2,
-    places: ["Dwarkadhish Temple", "Bet Dwarka", "Nageshwar Jyotirlinga", "Porbandar (Kirti Mandir)", "Somnath Temple"],
+    places: ["Bet Dwarka", "Nageshwar Jyotirlinga", "Porbandar (Kirti Mandir)", "Somnath Temple"],
     summary:
       "Two Jyotirlingas and the land of Krishna — Dwarka, Bet Dwarka, Nageshwar, Porbandar and Somnath in three days.",
     itinerary: [
       {
         day: 1,
         title: "Arrival and Dwarka darshan",
-        description: "Pickup and check-in. Evening darshan and aarti at Dwarkadhish Temple and Gomti Ghat.",
+        description: "Pickup and check-in. Evening aarti at Gomti Ghat.",
       },
       {
         day: 2,
@@ -80,14 +80,14 @@ export const packages: TourPackage[] = [
     destination: "Dwarka",
     durationDays: 2,
     durationNights: 1,
-    places: ["Dwarkadhish Temple", "Shivrajpur Beach", "Bet Dwarka", "Nageshwar Jyotirlinga", "Sunset Point"],
+    places: ["Shivrajpur Beach", "Bet Dwarka", "Nageshwar Jyotirlinga", "Sunset Point"],
     summary: "Temple darshan plus time at Shivrajpur's Blue Flag beach — an easy two-day plan for families.",
     itinerary: [
       {
         day: 1,
         title: "Dwarka and Shivrajpur",
         description:
-          "Darshan at Dwarkadhish Temple and Gomti Ghat, then an afternoon at Shivrajpur Beach. Sunset point in the evening.",
+          "Morning at Gomti Ghat, then an afternoon at Shivrajpur Beach. Sunset point in the evening.",
       },
       {
         day: 2,
@@ -113,7 +113,7 @@ export const packages: TourPackage[] = [
     summary:
       "A longer circuit through Saurashtra's major pilgrimage towns at a relaxed pace. TODO(content): confirm route and days.",
     itinerary: [
-      { day: 1, title: "Arrive in Dwarka", description: "Pickup, check-in and evening aarti at Dwarkadhish Temple." },
+      { day: 1, title: "Arrive in Dwarka", description: "Pickup, check-in and evening aarti at Gomti Ghat." },
       { day: 2, title: "Dwarka circuit", description: "Nageshwar, Rukmini Devi Temple and Bet Dwarka." },
       { day: 3, title: "Porbandar to Somnath", description: "Kirti Mandir in Porbandar, then on to Somnath." },
       { day: 4, title: "Somnath", description: "Morning darshan, Triveni Sangam and Bhalka Tirth." },

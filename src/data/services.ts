@@ -56,7 +56,7 @@ export const services: Service[] = publish<Service[]>([
     shortName: "Tour Packages",
     icon: "map",
     summary:
-      "Planned tours covering Dwarkadhish Temple, Bet Dwarka, Nageshwar and more — with transport arranged for you.",
+      "Planned tours covering Bet Dwarka, Nageshwar and more — with transport arranged for you.",
     overview: [
       "Our tour packages take care of the planning so you can focus on darshan and sightseeing. Each package lists the places covered, a day-wise plan and what is included.",
       "Every package can be adjusted. Tell us your dates, group size and any places you want to add, and we will tailor the plan.",
@@ -87,7 +87,7 @@ export const services: Service[] = publish<Service[]>([
     ],
     seoTitle: "Dwarka Tour Packages",
     seoDescription:
-      "Dwarka tour packages covering Dwarkadhish Temple, Bet Dwarka, Nageshwar Jyotirlinga and more. Day-wise itineraries, customisable plans.",
+      "Dwarka tour packages covering Bet Dwarka, Nageshwar Jyotirlinga and more. Day-wise itineraries, customisable plans.",
   },
   {
     slug: "airport-transfer",

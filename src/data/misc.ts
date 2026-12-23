@@ -43,7 +43,6 @@ export const gallery: GalleryItem[] = [];
 
 /** Places near Dwarka. TODO(content): keep only the places you actually serve. */
 export const destinations: Destination[] = [
-  { name: "Dwarkadhish Temple", text: "The heart of Dwarka and one of the Char Dham." },
   { name: "Bet Dwarka", text: "Island temple reached by a short boat crossing from Okha." },
   { name: "Nageshwar Jyotirlinga", text: "One of the twelve Jyotirlingas of Lord Shiva." },
   { name: "Shivrajpur Beach", text: "A clean Blue Flag beach a short drive from Dwarka." },

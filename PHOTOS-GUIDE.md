@@ -53,7 +53,7 @@ Until you upload a photo, the website shows a drawing in its place. Your photo r
 ### Homepage place names (folder `destinations`)
 Rename your photo to **exactly** one of these before uploading:
 
-`dwarkadhish-temple.jpg` · `bet-dwarka.jpg` · `nageshwar-jyotirlinga.jpg` · `shivrajpur-beach.jpg` · `somnath.jpg` · `porbandar.jpg`
+`bet-dwarka.jpg` · `nageshwar-jyotirlinga.jpg` · `shivrajpur-beach.jpg` · `somnath.jpg` · `porbandar.jpg`
 
 ---
 

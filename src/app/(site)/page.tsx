@@ -221,10 +221,10 @@ export default async function HomePage() {
       <section className="section">
         <div className="container-page">
           <SectionHeading eyebrow="Where we go" title="Places we drive to" text="Temples and coastal towns around Dwarka and Saurashtra." />
-          <div className="grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-6">
             {destinations.map((d) => (
-              <article key={d.name}>
-                <PhotoFrame src={d.image} art={destinationArt(d.name)} alt={d.name} className="aspect-[16/10] rounded-md" />
+              <article key={d.name} className="sm:max-lg:first:col-span-2 lg:col-span-2 lg:nth-[-n+2]:col-span-3">
+                <PhotoFrame src={d.image} art={destinationArt(d.name)} alt={d.name} className="aspect-[16/9] rounded-md" sizes="(min-width: 640px) 50vw, 100vw" />
                 <h3 className="mt-4 flex items-center gap-2 text-xl">
                   <MapPin className="h-5 w-5 text-brand" aria-hidden="true" /> {d.name}
                 </h3>

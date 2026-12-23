@@ -9,7 +9,6 @@ import { buttonClass } from "@/components/ui/button";
 
 /** Stops a visitor can add to their own yatra. TODO(content): keep only places you actually cover. */
 const STOPS = [
-  { name: "Dwarkadhish Temple", note: "Jagat Mandir" },
   { name: "Gomti Ghat", note: "Evening aarti" },
   { name: "Rukmini Devi Temple", note: "Near Dwarka" },
   { name: "Nageshwar Jyotirlinga", note: "Jyotirlinga" },
@@ -69,7 +68,7 @@ function Stepper({ label, icon, value, min, max, onChange, unit }: {
  * size and days, see the route and a suggested vehicle, then send it all on WhatsApp.
  */
 export function YatraPlanner({ vehicles, whatsapp }: { vehicles: VehicleOption[]; whatsapp: string }) {
-  const [stops, setStops] = useState<string[]>(["Dwarkadhish Temple"]);
+  const [stops, setStops] = useState<string[]>(["Gomti Ghat"]);
   const [people, setPeople] = useState(6);
   const [days, setDays] = useState(2);
   const [date, setDate] = useState("");

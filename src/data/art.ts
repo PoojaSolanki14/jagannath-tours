@@ -13,7 +13,7 @@ const byCategory: Record<Vehicle["category"], string> = {
   Car: "innova-crysta",
 };
 const drawnVehicles = [...Object.values(byCategory), "kia-7-seater"];
-const drawnPlaces = ["dwarkadhish-temple", "bet-dwarka", "nageshwar-jyotirlinga", "shivrajpur-beach", "somnath", "porbandar"];
+const drawnPlaces = ["bet-dwarka", "nageshwar-jyotirlinga", "shivrajpur-beach", "somnath", "porbandar"];
 
 const packageScenes: Record<string, string> = {
   "dwarka-somnath-3-days": "somnath",
@@ -25,6 +25,6 @@ export const heroArt = art("hero");
 export const vehicleArt = (v: Pick<Vehicle, "slug" | "category">) => art(drawnVehicles.includes(v.slug) ? v.slug : byCategory[v.category]);
 export const destinationArt = (name: string) => {
   const slug = slugify(name);
-  return art(drawnPlaces.includes(slug) ? slug : "dwarkadhish-temple");
+  return art(drawnPlaces.includes(slug) ? slug : "dwarka");
 };
-export const packageArt = (p: Pick<TourPackage, "slug">) => art(packageScenes[p.slug] ?? "dwarkadhish-temple");
+export const packageArt = (p: Pick<TourPackage, "slug">) => art(packageScenes[p.slug] ?? "dwarka");
