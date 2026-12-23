@@ -40,7 +40,7 @@ export async function PolicyPage({
             {b.email && (
               <>
                 {" "}
-                or <a href={`mailto:${b.email}`}>{b.email}</a>
+                or <a href={`mailto:${b.email}`} className="wrap-anywhere">{b.email}</a>
               </>
             )}
             .

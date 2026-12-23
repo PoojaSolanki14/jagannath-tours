@@ -13,10 +13,10 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2.5 md:gap-3" aria-label={`${site.name} — home`}>
-      <Image src="/images/logo.png" alt="" width={128} height={128} priority className="h-14 w-14 shrink-0 md:h-16 md:w-16" />
+      <Image src="/images/logo.png" alt="" width={128} height={128} priority className="h-14 w-14 shrink-0 max-[359px]:h-10 max-[359px]:w-10 md:h-16 md:w-16" />
       <span className="leading-none">
-        <span className="block text-[22px] font-bold tracking-[-0.01em] text-navy md:text-[26px]">Jagannath</span>
-        <span className="mt-1 block text-[13px] font-medium text-muted md:text-sm">Tours &amp; Travels</span>
+        <span className="block text-[22px] font-bold tracking-[-0.01em] text-navy max-[359px]:text-lg md:text-[26px]">Jagannath</span>
+        <span className="mt-1 block text-[13px] font-medium text-muted max-[359px]:text-[11px] md:text-sm">Tours &amp; Travels</span>
       </span>
     </Link>
   );
@@ -58,7 +58,7 @@ export function Header({ phone, whatsapp }: { phone: string; whatsapp: string })
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-gold focus:px-4 focus:py-2 focus:text-navy">
         Skip to content
       </a>
-      <div className="mx-auto flex h-20 w-full max-w-[1400px] px-5 md:h-[92px] md:px-8 items-center justify-between gap-4">
+      <div className="mx-auto flex h-20 w-full max-w-[1400px] px-5 md:h-[92px] md:px-8 items-center justify-between gap-4 max-[359px]:gap-2 max-[359px]:px-4">
         <Logo />
 
         <nav aria-label="Main" className="hidden lg:block">
@@ -113,7 +113,7 @@ export function Header({ phone, whatsapp }: { phone: string; whatsapp: string })
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2 max-[359px]:gap-1">
           <a href={telHref} className={buttonClass("outline-navy", "sm", "hidden xl:inline-flex")}>
             <Phone className="h-4 w-4" aria-hidden="true" /> Call Now
           </a>
