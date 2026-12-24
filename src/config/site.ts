@@ -1,4 +1,14 @@
 /**
+ * Public address of the site, used in the sitemap, robots.txt and share links.
+ * NEXT_PUBLIC_SITE_URL wins; without it, Vercel's own production address is
+ * used, and localhost only on a laptop.
+ */
+const vercelHost = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");
+
+/**
  * Business details used across the whole site. Change the phone, WhatsApp
  * number, email, address, hours, map and social links here (or set the
  * NEXT_PUBLIC_* variables in .env). Enquiry forms send their message to the
@@ -10,7 +20,7 @@ export const site = {
   tagline: "Your Journey, Our Responsibility",
   description:
     "Tempo Traveller hire, Dwarka tour packages, airport pickup & drop, outstation taxi and corporate travel from Dwarka, Gujarat.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: siteUrl,
   locale: "en_IN",
 
   // contact details — the main number is also the WhatsApp number
